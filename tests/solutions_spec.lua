@@ -14,7 +14,8 @@ local player_mod = require("player")
 -- Columns of the room's command line in the player's 80-column terminal. A longer
 -- command wraps, so whatever it prints ends in a "Press ENTER" prompt: measured on
 -- 0.12, 59 keys including the colon fit and 60 prompt. The prompt costs a key the
--- par doesn't count, and the room serves no requests until it's dismissed.
+-- par doesn't count, and before 0.13 the room serves no requests until it's
+-- dismissed.
 local MAX_EX_COMMAND_KEYS = 59
 
 --- The keys of the longest Ex command `solution` runs, colon included. A colon
