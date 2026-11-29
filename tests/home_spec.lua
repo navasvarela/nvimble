@@ -55,16 +55,20 @@ describe("adopting the files saved under the plugin's former name", function()
     end)
   end
 
-  it("reports a former directory it could not move, and leaves it there", function()
-    local root = helpers.temp_dir()
-    save(root, "vimdojo", "progress.json")
-    local read_and_enter_only = tonumber("500", 8)
-    uv.fs_chmod(root, read_and_enter_only)
+  -- The move is made to fail by taking write permission off the parent directory.
+  -- Windows doesn't stop a rename that way, and offers no other portable way to.
+  if vim.fn.has("win32") == 0 then
+    it("reports a former directory it could not move, and leaves it there", function()
+      local root = helpers.temp_dir()
+      save(root, "vimdojo", "progress.json")
+      local read_and_enter_only = tonumber("500", 8)
+      uv.fs_chmod(root, read_and_enter_only)
 
-    local err = home.adopt_former(root)
+      local err = home.adopt_former(root)
 
-    uv.fs_chmod(root, tonumber("700", 8))
-    assert.is_truthy(err and err:find("could not move", 1, true))
-    assert.are.same({ "progress.json" }, saved(root, "vimdojo"))
-  end)
+      uv.fs_chmod(root, tonumber("700", 8))
+      assert.is_truthy(err and err:find("could not move", 1, true))
+      assert.are.same({ "progress.json" }, saved(root, "vimdojo"))
+    end)
+  end
 end)
