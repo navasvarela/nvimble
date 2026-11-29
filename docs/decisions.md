@@ -1188,6 +1188,14 @@ The design is in `docs/proposals/daily-pool.md`. Notes from building it:
   `vimdojo`, the Vercel project `vimdojo-verifier`, the `vdj_` token prefix and the
   paths inside the verifier snapshot. Nobody outside sees them, and each one costs a
   redeploy or a data move to rename.
-- **The domain moves separately.** The site and API stay on vimdojo.org until the new
-  domain is registered and serving. The browser's storage key moves with it (see the
-  TODO in `web/src/storage.ts`).
+- **The site and API moved to nvimble.org and api.nvimble.org in a second step,** once
+  the domain was registered, so the rename itself could merge without waiting for DNS.
+  vimdojo.org redirects to nvimble.org, which keeps shared "Beat it" links working.
+- **`api.vimdojo.org` still reaches the Worker.** Plugin versions up to 0.17 call it by
+  default. They sign in with the device flow, so they need nothing else from the old
+  domain.
+- **Browser progress doesn't follow the site.** Browser storage is per origin, so
+  nvimble.org starts empty and the storage key became `nvimble.progress` with no
+  migration. A player can't export from vimdojo.org once it redirects; that was accepted
+  before the launch, while the site had few players. Accounts and verified runs live in
+  the API and are unaffected.

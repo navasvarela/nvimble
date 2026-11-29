@@ -1,6 +1,6 @@
 # The nvimble API
 
-A Cloudflare Worker at `api.vimdojo.org`, with its data in D1 (pinned to the EU).
+A Cloudflare Worker at `api.nvimble.org`, with its data in D1 (pinned to the EU).
 See [PLAN-v3.md](../PLAN-v3.md) and `docs/decisions.md`.
 
 ```sh
@@ -16,8 +16,8 @@ Needs `npx wrangler login`. The D1 database already exists (`wrangler.toml`).
 One-time setup: a GitHub OAuth app (Settings → Developer settings → OAuth Apps)
 with
 
-- Homepage URL: `https://vimdojo.org`
-- Authorization callback URL: `https://api.vimdojo.org/api/v1/auth/github/callback`
+- Homepage URL: `https://nvimble.org`
+- Authorization callback URL: `https://api.nvimble.org/api/v1/auth/github/callback`
 - **Enable Device Flow** ticked
 
 Its client id goes in `wrangler.toml` as `GITHUB_CLIENT_ID` (it isn't secret).

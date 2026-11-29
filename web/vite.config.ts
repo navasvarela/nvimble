@@ -18,9 +18,9 @@ const PLAYER_HTML = fileURLToPath(new URL("player/index.html", import.meta.url))
 // GitHub Pages serves it for any path that has no page.
 const NOT_FOUND_HTML = fileURLToPath(new URL("404.html", import.meta.url))
 const SHARE_IMAGE = fileURLToPath(new URL("../docs/brand/social-preview.png", import.meta.url))
-const API_ORIGIN = process.env["VITE_API_URL"] ?? "https://api.vimdojo.org"
+const API_ORIGIN = process.env["VITE_API_URL"] ?? "https://api.nvimble.org"
 
-// The site is served from the root of its custom domain (vimdojo.org).
+// The site is served from the root of its custom domain (nvimble.org).
 // Set VITE_BASE=/<repo-name>/ to serve it from a github.io project page instead.
 const DEFAULT_BASE = "/"
 

@@ -3,7 +3,7 @@
 import { DIFFICULTY_NAMES, weekdayName } from "./daily"
 import { stars } from "./ui/dom"
 
-export const SITE_URL = "https://vimdojo.org"
+export const SITE_URL = "https://nvimble.org"
 
 export type ShareView = {
   readonly levelId: string

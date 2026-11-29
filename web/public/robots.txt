@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /account/
 
-Sitemap: https://vimdojo.org/sitemap.xml
+Sitemap: https://nvimble.org/sitemap.xml

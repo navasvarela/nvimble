@@ -15,7 +15,7 @@
         },
         "level_id": "macros-01"
       },
-      "expected": "nvimble daily 2026-10-30 ★★★ 7 keys (par 7) 4.3s\nBeat it: https://vimdojo.org/play/macros-01/?beat=7"
+      "expected": "nvimble daily 2026-10-30 ★★★ 7 keys (par 7) 4.3s\nBeat it: https://nvimble.org/play/macros-01/?beat=7"
     },
     {
       "name": "daily from the daily pack, with its day and difficulty",
@@ -32,7 +32,7 @@
         },
         "level_id": "daily-caps-lock"
       },
-      "expected": "nvimble daily 2026-11-17 (Tuesday, medium) ★★★ 2 keys (par 2) 1.3s\nBeat it: https://vimdojo.org/play/daily-caps-lock/?beat=2"
+      "expected": "nvimble daily 2026-11-17 (Tuesday, medium) ★★★ 2 keys (par 2) 1.3s\nBeat it: https://nvimble.org/play/daily-caps-lock/?beat=2"
     },
     {
       "name": "weekend daily",
@@ -49,7 +49,7 @@
         },
         "level_id": "daily-trailing-spaces"
       },
-      "expected": "nvimble daily 2026-11-22 (Sunday, fiendish) ★★☆ 14 keys (par 10) 31.0s\nBeat it: https://vimdojo.org/play/daily-trailing-spaces/?beat=14"
+      "expected": "nvimble daily 2026-11-22 (Sunday, fiendish) ★★☆ 14 keys (par 10) 31.0s\nBeat it: https://nvimble.org/play/daily-trailing-spaces/?beat=14"
     },
     {
       "name": "level with a hint",
@@ -64,7 +64,7 @@
         },
         "level_id": "macros-01"
       },
-      "expected": "nvimble \"Again and again\" ★★☆ 9 keys (par 7) 12.0s · hint\nBeat it: https://vimdojo.org/play/macros-01/?beat=9"
+      "expected": "nvimble \"Again and again\" ★★☆ 9 keys (par 7) 12.0s · hint\nBeat it: https://nvimble.org/play/macros-01/?beat=9"
     }
   ]
 }

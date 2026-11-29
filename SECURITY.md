@@ -23,7 +23,7 @@ problem.
 |---|---|
 | The latest release of the plugin | Yes |
 | Older releases | No: please upgrade |
-| The API at `api.vimdojo.org` and the site at `vimdojo.org` | Yes: the deployed version |
+| The API at `api.nvimble.org` and the site at `nvimble.org` | Yes: the deployed version |
 
 ## What's in scope
 
@@ -55,4 +55,4 @@ problem.
 ## If your login token leaks
 
 Tokens start with `vdj_` and can only act on your nvimble account. Revoke one by
-running `:Nvimble logout`, or from your [account page](https://vimdojo.org/account/).
+running `:Nvimble logout`, or from your [account page](https://nvimble.org/account/).
