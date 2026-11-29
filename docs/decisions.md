@@ -1179,6 +1179,11 @@ The design is in `docs/proposals/daily-pool.md`. Notes from building it:
 - **Levels still say vimdojo in their text.** Five levels use the name as sample text.
   A level's leaderboard is keyed by a hash of its content, so rewording them would
   start those boards over for no gain to the player.
+- **The logo is two chevrons and a block cursor,** replacing the torii gate, which only
+  made sense next to "dojo". The chevrons read as moving fast and as Vim's own `>>`; the
+  cursor and the amber, cream and near-black palette carry over. `social-preview.png` is
+  rendered from `social-preview.svg` at 1280 by 640, and the site's `~/dojo` prompt
+  became `~/nvimble`.
 - **Deployed names are unchanged:** the Worker `vimdojo-api`, the D1 database
   `vimdojo`, the Vercel project `vimdojo-verifier`, the `vdj_` token prefix and the
   paths inside the verifier snapshot. Nobody outside sees them, and each one costs a

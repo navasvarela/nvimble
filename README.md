@@ -1,4 +1,4 @@
-<img src="docs/brand/logo.svg" width="96" alt="nvimble logo: a torii gate with a block cursor in the gateway">
+<img src="docs/brand/logo.svg" width="96" alt="nvimble logo: two chevrons pointing at a block cursor">
 
 # nvimble
 
