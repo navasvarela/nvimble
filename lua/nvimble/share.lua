@@ -6,7 +6,7 @@ local ui = require("nvimble.ui")
 
 local M = {}
 
-M.SITE_URL = "https://vimdojo.org"
+M.SITE_URL = "https://nvimble.org"
 
 ---@class nvimble.ShareView
 ---@field level_id string

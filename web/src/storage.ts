@@ -1,9 +1,6 @@
 import { emptyProgress, parseProgress, type Progress } from "./progress"
 
-// TODO(juan): rename to "nvimble.progress" when the site moves from vimdojo.org to its new
-// domain. Browser storage is per origin, so that move starts every player from an empty
-// store anyway; renaming the key before it would need a migration that is dead a week later.
-const STORAGE_KEY = "vimdojo.progress"
+const STORAGE_KEY = "nvimble.progress"
 export const EXPORT_FILE_NAME = "progress.json"
 
 export type LoadResult =

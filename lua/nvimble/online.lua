@@ -30,7 +30,7 @@ local OWNER_ONLY = tonumber("600", 8)
 local REQUEST_TIMEOUT_SECONDS = 15
 -- GitHub's default poll interval, used until it says otherwise.
 local DEFAULT_POLL_SECONDS = 5
-local ACCOUNT_URL = "https://vimdojo.org/account/"
+local ACCOUNT_URL = "https://nvimble.org/account/"
 local HTTP_OK = 200
 local HTTP_NO_CONTENT = 204
 local HTTP_ACCEPTED = 202

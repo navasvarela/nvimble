@@ -2,7 +2,7 @@
 // the page itself can trust them.
 import { z } from "zod"
 
-const DEFAULT_API_ORIGIN = "https://api.vimdojo.org"
+const DEFAULT_API_ORIGIN = "https://api.nvimble.org"
 
 export function apiOrigin(): string {
   const configured: unknown = import.meta.env["VITE_API_URL"]

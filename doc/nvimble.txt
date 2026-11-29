@@ -2,7 +2,7 @@
 
 Author:  Juan Miguel Salamanca Zafra
 License: MIT
-Website: https://vimdojo.org
+Website: https://nvimble.org
 
 ==============================================================================
 CONTENTS                                                    *nvimble-contents*
@@ -90,7 +90,7 @@ timer and keystroke counter.
 
                                                               *nvimble-daily*
 The daily challenge is one level a day, the same for everyone and on
-https://vimdojo.org, picked from the date (UTC) with no network access. It
+https://nvimble.org, picked from the date (UTC) with no network access. It
 sits at the top of the menu, or run `:Nvimble daily`. It ignores pack locks,
 and solving it counts toward that level's progress too.
 
@@ -110,7 +110,7 @@ Practice plays a level with nothing recorded: no progress, stars, streak, key
 log or submission, and hints cost nothing. Press `p` on a level in the menu, or
 run `:Nvimble practice {level}`. It only opens levels you've unlocked, today's
 daily and past dailies. On today's daily the par route stays hidden in practice too. On
-https://vimdojo.org, press `Alt+P` while playing a level to switch it to
+https://nvimble.org, press `Alt+P` while playing a level to switch it to
 practice and back.
 
                                                             *nvimble-lessons*
@@ -222,7 +222,7 @@ require("nvimble").setup({opts})
       online = {
         -- Nothing touches the network until this is true.
         enabled = false,
-        url = "https://api.vimdojo.org",
+        url = "https://api.nvimble.org",
         -- "ask": `s` on the results card submits the run.
         -- "auto": every solve is submitted. "never": neither.
         submit = "ask",
@@ -242,8 +242,8 @@ Leaderboard accounts are optional, and off by default: the game works with no
 account and no network. With `online.enabled = true`, `:Nvimble login` shows a
 code to enter on GitHub, then asks you to pick a public handle. nvimble keeps
 your GitHub numeric id and that handle, and no email or name. See
-https://vimdojo.org/privacy/ for everything stored, and
-https://vimdojo.org/account/ to export or delete it.
+https://nvimble.org/privacy/ for everything stored, and
+https://nvimble.org/account/ to export or delete it.
 
 Online features need `curl`. Your login is stored in `auth_path` (readable only
 by you), or read from the `NVIMBLE_TOKEN` environment variable if it is set, and
@@ -259,7 +259,7 @@ Without a connection, a run waits and is sent the next time you use these comman
 Everything is available from inside Neovim. `:Nvimble scores` lists your bests, your
 place on each board and any runs you haven't sent. `<CR>` there, or `b` on the results
 card, opens a level's board. Boards show handles and key counts only. The same boards
-are at https://vimdojo.org/boards/.
+are at https://nvimble.org/boards/.
 
 The daily challenge has a board of its own for each UTC day, starting empty. A run
 counts if it's on that day's level and the server receives it that day, even if it's

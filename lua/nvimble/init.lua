@@ -25,7 +25,7 @@ local defaults = {
   },
   online = {
     enabled = false,
-    url = "https://api.vimdojo.org",
+    url = "https://api.nvimble.org",
     submit = "ask",
     auth_path = nil,
     outbox_path = nil,

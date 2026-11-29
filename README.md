@@ -15,7 +15,7 @@ cursor on the last word"). Solve it with Vim keys. You're scored on keystrokes,
 time and the level's par. Every key counts, so finding the short way is the
 game.
 
-**[Play in your browser](https://vimdojo.org)**: 45 levels and the daily run on the
+**[Play in your browser](https://nvimble.org)**: 45 levels and the daily run on the
 site with nothing to install. Then install the plugin for the rest.
 
 - 135 levels in twenty-two packs across three tracks. **Motions** covers basic
@@ -128,8 +128,8 @@ network either way.
 
 Boards rank by verified keys, then by who got there first, and show handles and
 counts only, because your keys are that level's solution. Setup levels aren't ranked.
-They're also at [vimdojo.org/boards](https://vimdojo.org/boards/), and
-[here's what's stored](https://vimdojo.org/privacy/). You can submit runs from the browser
+They're also at [nvimble.org/boards](https://nvimble.org/boards/), and
+[here's what's stored](https://nvimble.org/privacy/). You can submit runs from the browser
 demo too, once you've signed in on the site: they're replayed in real Neovim, so both
 share one board.
 

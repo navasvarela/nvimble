@@ -54,7 +54,7 @@ describe("share pages", () => {
     )
     expect(page?.html).toContain("A Find &amp; Jump level, par 3 keys. Delete inside the quotes.")
     expect(page?.html).toContain(
-      `<meta property="og:url" content="https://vimdojo.org/play/x-1/" />`,
+      `<meta property="og:url" content="https://nvimble.org/play/x-1/" />`,
     )
   })
 
@@ -82,8 +82,8 @@ describe("share pages", () => {
 
 describe("card tags", () => {
   it("point at the absolute image and ask for a large card", () => {
-    const tags = cardTags({ title: "t", description: "d", url: "https://vimdojo.org/" })
-    expect(tags).toContain(`<meta property="og:image" content="https://vimdojo.org/og.png" />`)
+    const tags = cardTags({ title: "t", description: "d", url: "https://nvimble.org/" })
+    expect(tags).toContain(`<meta property="og:image" content="https://nvimble.org/og.png" />`)
     expect(tags).toContain(`<meta name="twitter:card" content="summary_large_image" />`)
   })
 })
