@@ -22,14 +22,14 @@ export function renderSiteNav(base: string, page: string): string {
     const current = path === page ? ` aria-current="page"` : ""
     return `<li><a href="${base}${path}"${current}>${label}</a></li>`
   }).join("")
-  return `<nav class="site-nav" aria-label="Site"><a class="site-nav-home" href="${base}">vimdojo</a><ul>${items}</ul></nav>`
+  return `<nav class="site-nav" aria-label="Site"><a class="site-nav-home" href="${base}">nvimble</a><ul>${items}</ul></nav>`
 }
 
 /** @param root The directory the pages' paths are relative to (web/). */
 export function siteNavPlugin(root: string): Plugin {
   let base = "/"
   return {
-    name: "vimdojo-site-nav",
+    name: "nvimble-site-nav",
     configResolved(config) {
       base = config.base
     },

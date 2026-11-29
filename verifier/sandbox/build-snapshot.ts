@@ -1,5 +1,5 @@
 // Builds the verifier's Vercel Sandbox snapshot: a microVM in Frankfurt with
-// a pinned Neovim, vimdojo's Lua and the bundled harness, its network then
+// a pinned Neovim, nvimble's Lua and the bundled harness, its network then
 // cut off. The API resumes this snapshot for every verification batch.
 //
 // Usage (from verifier/, after `npm run build`):

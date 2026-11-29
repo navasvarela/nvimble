@@ -30,7 +30,7 @@ export function injectPolicy(html: string, apiOrigin: string): string {
 /** @param pages Absolute paths of the pages to protect; others pass through. */
 export function accountCspPlugin(pages: readonly string[], apiOrigin: string): Plugin {
   return {
-    name: "vimdojo-account-csp",
+    name: "nvimble-account-csp",
     apply: "build",
     transformIndexHtml(html, context) {
       return pages.includes(context.filename) ? injectPolicy(html, apiOrigin) : html

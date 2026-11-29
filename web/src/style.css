@@ -530,7 +530,7 @@ h2::before {
   border-left-color: var(--accent);
 }
 
-.editor .cm-vimdojo-target {
+.editor .cm-nvimble-target {
   background: rgb(255 176 0 / 35%);
   border-bottom: 2px solid var(--accent);
 }

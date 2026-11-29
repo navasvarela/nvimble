@@ -1,5 +1,5 @@
-local challenges = require("vimdojo.challenges")
-local daily = require("vimdojo.daily")
+local challenges = require("nvimble.challenges")
+local daily = require("nvimble.daily")
 local helpers = require("helpers")
 
 describe("daily.pick", function()
@@ -52,7 +52,7 @@ end)
 --- Packs shaped like the fixture's ramp: its legacy levels in a curriculum pack, its
 --- tiers in a daily pack.
 ---@param ramp table
----@return vimdojo.Pack[]
+---@return nvimble.Pack[]
 local function ramp_packs(ramp)
   local legacy = vim.tbl_map(function(id)
     return { id = id, web_demo = true }

@@ -70,7 +70,7 @@ describe("replay", () => {
 
   it("can't fake the goal by redefining the room's Lua", async () => {
     const forge =
-      ':lua package.loaded["vimdojo.room.child"].snapshot = function() return {} end<CR>'
+      ':lua package.loaded["nvimble.room.child"].snapshot = function() return {} end<CR>'
     assert.deepEqual(await replayKeys("operate-01", `${forge}j`), { status: "unsolved" })
   })
 

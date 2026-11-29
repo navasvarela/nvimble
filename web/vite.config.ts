@@ -37,13 +37,13 @@ export default defineConfig({
       imagePath: SHARE_IMAGE,
       pages: {
         [INDEX_HTML]: {
-          title: "vimdojo · learn Vim motions by solving puzzles",
+          title: "nvimble · learn Vim motions by solving puzzles",
           description:
             "Learn Vim motions, Neovim workflows and your own init.lua by solving tiny puzzles in real Neovim, or in your browser. Every key counts: beat par for three stars.",
           url: `${SITE_URL}/`,
         },
         [BOARDS_HTML]: {
-          title: "Leaderboards · vimdojo",
+          title: "Leaderboards · nvimble",
           description:
             "Fewest verified keystrokes on today's daily, on each level and across them all, replayed in real Neovim.",
           url: `${SITE_URL}/boards/`,

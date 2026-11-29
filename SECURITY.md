@@ -3,12 +3,12 @@
 ## Reporting a vulnerability
 
 Please report vulnerabilities privately, not in a public issue or discussion:
-[open a private report on GitHub](https://github.com/navasvarela/vimdojo/security/advisories/new).
+[open a private report on GitHub](https://github.com/navasvarela/nvimble/security/advisories/new).
 
 Include what you found, how to reproduce it, and what an attacker could do with
 it. Please don't include other people's data, or tokens that are still valid.
 
-vimdojo is a personal open-source project, kept up in spare time, with no bug
+nvimble is a personal open-source project, kept up in spare time, with no bug
 bounty. I aim to acknowledge a report within a week and will keep you updated on
 the fix. Once it's released, I'm happy to credit you if you'd like.
 
@@ -54,5 +54,5 @@ problem.
 
 ## If your login token leaks
 
-Tokens start with `vdj_` and can only act on your vimdojo account. Revoke one by
-running `:VimDojo logout`, or from your [account page](https://vimdojo.org/account/).
+Tokens start with `vdj_` and can only act on your nvimble account. Revoke one by
+running `:Nvimble logout`, or from your [account page](https://vimdojo.org/account/).

@@ -12,7 +12,7 @@ import { escapeHtml, readPacks } from "./curriculum"
 
 export const SHARE_IMAGE_FILE = "og.png"
 const SHARE_IMAGE_SIZE = { width: 1280, height: 640 } as const
-const SHARE_IMAGE_ALT = "vimdojo: learn Vim motions by solving tiny puzzles. Every key counts."
+const SHARE_IMAGE_ALT = "nvimble: learn Vim motions by solving tiny puzzles. Every key counts."
 
 export type SharePage = { readonly fileName: string; readonly html: string }
 
@@ -37,7 +37,7 @@ export function cardTags(card: Card): string {
   const image = `${SITE_URL}/${SHARE_IMAGE_FILE}`
   return [
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="vimdojo" />`,
+    `<meta property="og:site_name" content="nvimble" />`,
     `<meta property="og:title" content="${escapeHtml(card.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(card.description)}" />`,
     `<link rel="canonical" href="${escapeHtml(card.url)}" />`,
@@ -63,7 +63,7 @@ function redirectScript(base: string, levelId: string): string {
 }
 
 export function renderSharePage(pack: Pack, level: Level, base: string): string {
-  const title = `"${level.title}" · vimdojo`
+  const title = `"${level.title}" · nvimble`
   const description = `A ${pack.title} level, par ${level.par_keys} keys. ${level.description} ${invitation(level)}`
   const landing = `${base}?play=${level.id}`
   return `<!doctype html>
@@ -80,7 +80,7 @@ export function renderSharePage(pack: Pack, level: Level, base: string): string 
     </script>
   </head>
   <body>
-    <p><a href="${escapeHtml(landing)}">Play "${escapeHtml(level.title)}" on vimdojo</a></p>
+    <p><a href="${escapeHtml(landing)}">Play "${escapeHtml(level.title)}" on nvimble</a></p>
   </body>
 </html>
 `
@@ -119,7 +119,7 @@ export type ShareCardsOptions = {
 export function shareCardsPlugin({ challengesDir, imagePath, pages }: ShareCardsOptions): Plugin {
   let base = "/"
   return {
-    name: "vimdojo-share-cards",
+    name: "nvimble-share-cards",
     configResolved(config) {
       base = config.base
     },

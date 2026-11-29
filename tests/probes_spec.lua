@@ -1,15 +1,15 @@
 -- Every probe kind, run for real: a config is loaded in the sandbox and the
 -- probe must pass against a config that does the job and fail against one
 -- that doesn't.
-local probes = require("vimdojo.probes")
-local sandbox = require("vimdojo.sandbox")
+local probes = require("nvimble.probes")
+local sandbox = require("nvimble.sandbox")
 
 -- Sandbox runs take ~50 ms; the margin is for slow CI runners.
 local WAIT_MS = sandbox.TIMEOUT_MS + 2000
 
 ---@param config string[]
----@param list vimdojo.Probe[]
----@return vimdojo.SandboxReport
+---@param list nvimble.Probe[]
+---@return nvimble.SandboxReport
 local function check(config, list)
   local report
   sandbox.run(config, list, function(result)
@@ -287,7 +287,7 @@ describe("probes.describe", function()
 end)
 
 describe("probes.load.describe_error", function()
-  local load = require("vimdojo.probes.load")
+  local load = require("nvimble.probes.load")
 
   it("takes the line from the message", function()
     assert.are.same(

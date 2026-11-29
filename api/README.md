@@ -1,4 +1,4 @@
-# The vimdojo API
+# The nvimble API
 
 A Cloudflare Worker at `api.vimdojo.org`, with its data in D1 (pinned to the EU).
 See [PLAN-v3.md](../PLAN-v3.md) and `docs/decisions.md`.

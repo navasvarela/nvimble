@@ -9,7 +9,7 @@ import { decode, decodeMultiStream, Encoder, ExtensionCodec } from "@msgpack/msg
 
 const MessageType = { Request: 0, Response: 1, Notification: 2 } as const
 
-const REFUSED = "vimdojo verifier: requests from the replayed Neovim are refused"
+const REFUSED = "nvimble verifier: requests from the replayed Neovim are refused"
 const EXITED = "Neovim exited"
 
 // Neovim sends Buffer, Window and Tabpage handles as msgpack extension types

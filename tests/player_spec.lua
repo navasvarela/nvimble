@@ -48,7 +48,7 @@ describe("player", function()
     vim.wait(KEYS_SETTLE_MS)
     player.rpc_timeout_ms = 500
     local message = failure_of(function()
-      player:lua("return require('vimdojo.app').current().room:snapshot()")
+      player:lua("return require('nvimble.app').current().room:snapshot()")
     end)
     assert.truthy(message:find(LEVEL, 1, true), message)
     assert.truthy(message:find("did not answer", 1, true), message)

@@ -1,4 +1,4 @@
-local compat = require("vimdojo.compat")
+local compat = require("nvimble.compat")
 
 describe("compat", function()
   local current = { major = 0, minor = 11, patch = 2 }

@@ -396,6 +396,7 @@ describe("the API", () => {
       ["an a", "handle_characters"],
       ["<b>ana</b>", "handle_characters"],
       ["admin", "handle_reserved"],
+      ["nvimble", "handle_reserved"],
       ["vimdojo", "handle_reserved"],
     ])("refuses %s", async (handle, code) => {
       const token = await pluginLogin()

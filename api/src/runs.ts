@@ -91,7 +91,7 @@ export async function submitRun(
     throw new ApiError(
       Status.Conflict,
       "level_changed",
-      "That level has changed since this run. Update vimdojo and play it again.",
+      "That level has changed since this run. Update nvimble and play it again.",
     )
   }
   // The server's clock decides, never the client: nothing can be backfilled.

@@ -50,7 +50,7 @@ describe("share pages", () => {
   it("names the level, its pack and par in the card, escaped", () => {
     const [page] = renderSharePages([pack({ id: "x-1", title: `"Quotes" <&>` })], "/")
     expect(page?.html).toContain(
-      `<meta property="og:title" content="&quot;&quot;Quotes&quot; &lt;&amp;&gt;&quot; · vimdojo" />`,
+      `<meta property="og:title" content="&quot;&quot;Quotes&quot; &lt;&amp;&gt;&quot; · nvimble" />`,
     )
     expect(page?.html).toContain("A Find &amp; Jump level, par 3 keys. Delete inside the quotes.")
     expect(page?.html).toContain(
@@ -67,10 +67,10 @@ describe("share pages", () => {
   })
 
   it("forwards to the demo with the count, under the site's base", () => {
-    const [page] = renderSharePages([pack({ id: "x-1" })], "/vimdojo/")
+    const [page] = renderSharePages([pack({ id: "x-1" })], "/nvimble/")
     expect(page?.html).toContain(`const query = "?play=x-1"`)
-    expect(page?.html).toContain(`location.replace("/vimdojo/" + query)`)
-    expect(page?.html).toContain(`<a href="/vimdojo/?play=x-1">`)
+    expect(page?.html).toContain(`location.replace("/nvimble/" + query)`)
+    expect(page?.html).toContain(`<a href="/nvimble/?play=x-1">`)
   })
 
   it("refuses a level id that isn't safe in a path or a script", () => {

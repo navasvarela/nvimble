@@ -1,4 +1,4 @@
-local keys = require("vimdojo.keys")
+local keys = require("nvimble.keys")
 
 describe("keys.split", function()
   local cases = {

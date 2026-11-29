@@ -3,7 +3,13 @@
 // Keeps player data and replays in the EU (PLAN-v3, L10).
 export const REGION = "fra1"
 
-/** Paths inside the sandbox, relative to its working directory. */
+/**
+ * Paths inside the sandbox, relative to its working directory.
+ *
+ * They still carry the project's former name, vimdojo. The snapshot builder writes these
+ * names into the snapshot and the API reads them back out of it, so changing one here
+ * breaks verification until a new snapshot is built and the API is deployed with it.
+ */
 export const SANDBOX_PATHS = {
   plugin: "vimdojo",
   cli: "vimdojo/cli.js",

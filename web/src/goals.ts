@@ -1,7 +1,7 @@
 import { assertNever } from "./assert"
 import type { Goal, LayoutNode } from "./challenges"
 
-// Port of lua/vimdojo/goals.lua; both are tested against tests/fixtures/goals.json.
+// Port of lua/nvimble/goals.lua; both are tested against tests/fixtures/goals.json.
 
 export type Register = {
   readonly lines: readonly string[]

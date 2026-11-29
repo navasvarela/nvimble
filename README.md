@@ -1,10 +1,14 @@
-<img src="docs/brand/logo.svg" width="96" alt="vimdojo logo: a torii gate with a block cursor in the gateway">
+<img src="docs/brand/logo.svg" width="96" alt="nvimble logo: a torii gate with a block cursor in the gateway">
 
-# vimdojo
+# nvimble
 
 Learn Vim motions by solving tiny puzzles, right inside Neovim.
 
-![vimdojo: open the menu, read the pack's lesson, solve a level in five keys, and move on to the next](docs/demo.gif)
+> nvimble was called **vimdojo** until November 2026. If you installed it under that
+> name, update and carry on: `:VimDojo` still works, and your progress and login move
+> over the first time you play.
+
+![nvimble: open the menu, read the pack's lesson, solve a level in five keys, and move on to the next](docs/demo.gif)
 
 Each level gives you a snippet of text and a goal ("delete the typo", "put the
 cursor on the last word"). Solve it with Vim keys. You're scored on keystrokes,
@@ -42,40 +46,40 @@ Requires Neovim 0.10+.
 **lazy.nvim**
 
 ```lua
-{ "navasvarela/vimdojo", cmd = "VimDojo", opts = {} }
+{ "navasvarela/nvimble", cmd = "Nvimble", opts = {} }
 ```
 
 **packer.nvim**
 
 ```lua
-use({ "navasvarela/vimdojo" })
+use({ "navasvarela/nvimble" })
 ```
 
 **vim-plug**
 
 ```vim
-Plug 'navasvarela/vimdojo'
+Plug 'navasvarela/nvimble'
 ```
 
 **rocks.nvim**
 
 ```vim
-:Rocks install vimdojo
+:Rocks install nvimble
 ```
 
-Then run `:VimDojo`. Full documentation: `:help vimdojo`.
+Then run `:Nvimble`. Full documentation: `:help nvimble`.
 
 ## Playing
 
 | Key / command | Action |
 |---|---|
-| `:VimDojo` | Open the level menu (`<CR>` to play, `q` to close) |
-| `:VimDojo daily` | Play today's daily challenge, the same level for everyone and on the site |
-| `?` on the menu or results card, or `:VimDojo help` | How to play, scoring, keys and commands, in a panel |
+| `:Nvimble` | Open the level menu (`<CR>` to play, `q` to close) |
+| `:Nvimble daily` | Play today's daily challenge, the same level for everyone and on the site |
+| `?` on the menu or results card, or `:Nvimble help` | How to play, scoring, keys and commands, in a panel |
 | `<leader>h` | Show the hint (caps the attempt at 2 stars) |
 | `<leader>r` | Restart the level |
 | `<Esc><Esc>` | Leave the level |
-| `p` on the menu, or `:VimDojo practice {level}` | Practice a level: nothing recorded, hints free |
+| `p` on the menu, or `:Nvimble practice {level}` | Practice a level: nothing recorded, hints free |
 | `L` on the menu | Read a pack's lesson |
 | `n` / `r` / `y` / `m` | On the results card: next level, retry, copy a spoiler-free result to share, menu |
 
@@ -91,11 +95,11 @@ part of the curriculum, so its par is the shortest route known, with any keys.
 ## Configuration
 
 ```lua
-require("vimdojo").setup({
+require("nvimble").setup({
   unlock_all = false,  -- skip progression locks
   window = "float",    -- "float" | "tab"
   config = "clean",    -- "clean": levels run in a stock Neovim; "mine": with your config
-  progress_path = nil, -- defaults to stdpath("data")/vimdojo/progress.json
+  progress_path = nil, -- defaults to stdpath("data")/nvimble/progress.json
   challenges_dir = nil, -- play your own packs instead of the built-in ones
   keymaps = { hint = "<leader>h", reset = "<leader>r", quit = "<Esc><Esc>" },
 })
@@ -111,16 +115,16 @@ Optional, and off until you turn them on. The game works with no account and no
 network either way.
 
 ```lua
-{ "navasvarela/vimdojo", cmd = "VimDojo", opts = { online = { enabled = true } } }
+{ "navasvarela/nvimble", cmd = "Nvimble", opts = { online = { enabled = true } } }
 ```
 
 | Command | What it does |
 |---|---|
-| `:VimDojo login` | Sign in with GitHub and pick a public handle |
+| `:Nvimble login` | Sign in with GitHub and pick a public handle |
 | `s` on the results card | Submit the run: a server replays it in a clean Neovim and recounts the keys |
-| `b` on the results card, or `:VimDojo board [level]` | The level's leaderboard, right in Neovim |
-| `:VimDojo scores` | Your verified bests and places, and what you haven't sent |
-| `:VimDojo submit` | Send the best run of every level you've played |
+| `b` on the results card, or `:Nvimble board [level]` | The level's leaderboard, right in Neovim |
+| `:Nvimble scores` | Your verified bests and places, and what you haven't sent |
+| `:Nvimble submit` | Send the best run of every level you've played |
 
 Boards rank by verified keys, then by who got there first, and show handles and
 counts only, because your keys are that level's solution. Setup levels aren't ranked.
@@ -133,7 +137,7 @@ share one board.
 
 Share your daily result (`y` on the results card copies it without the
 solution) and talk levels, beaten pars and ideas in
-[Discussions](https://github.com/navasvarela/vimdojo/discussions).
+[Discussions](https://github.com/navasvarela/nvimble/discussions).
 
 ## Contributing
 

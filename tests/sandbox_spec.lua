@@ -1,12 +1,12 @@
 -- The pure parts of sandbox.lua and room/config_check.lua. Real sandbox runs
 -- are in probes_spec.lua.
-local config_check = require("vimdojo.room.config_check")
-local sandbox = require("vimdojo.sandbox")
+local config_check = require("nvimble.room.config_check")
+local sandbox = require("nvimble.sandbox")
 
 describe("sandbox", function()
   it("points every XDG directory into the run's own directory", function()
     local env = sandbox.environment("/tmp/run")
-    assert.are.equal("vimdojo-sandbox", env.NVIM_APPNAME)
+    assert.are.equal("nvimble-sandbox", env.NVIM_APPNAME)
     for _, name in ipairs({
       "CONFIG_HOME",
       "DATA_HOME",
@@ -25,7 +25,7 @@ describe("sandbox", function()
       { "nvim", "--headless", "--clean", "-n", "-i", "NONE", "-u", "/tmp/run/shim.lua", "-l" },
       vim.list_slice(cmd, 1, 9)
     )
-    assert.is_truthy(cmd[10]:find("vimdojo/probes/run.lua", 1, true))
+    assert.is_truthy(cmd[10]:find("nvimble/probes/run.lua", 1, true))
     assert.are.equal("/tmp/run/job.json", cmd[11])
   end)
 

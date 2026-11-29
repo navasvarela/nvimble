@@ -1,10 +1,10 @@
 -- End-to-end: a player's Neovim (tests/player.lua) plays levels in the clean
 -- room, with keys fed through nvim_input() exactly as if typed.
-local keylog = require("vimdojo.keylog")
+local keylog = require("nvimble.keylog")
 local player_mod = require("player")
 
-local CURRENT = "require('vimdojo.app').current()"
-local CURRENT_LEVEL = "(require('vimdojo.app').current() or {}).level"
+local CURRENT = "require('nvimble.app').current()"
+local CURRENT_LEVEL = "(require('nvimble.app').current() or {}).level"
 
 describe("playing a level", function()
   local player
@@ -32,27 +32,27 @@ describe("playing a level", function()
 
       -- The menu has the higher zindex, so left open it hides the level, while focus
       -- and every key go to the level underneath.
-      it("closes them when :VimDojo daily starts a level", function()
-        player:lua("vim.cmd('VimDojo')")
-        player:lua("vim.cmd('VimDojo help')")
+      it("closes them when :Nvimble daily starts a level", function()
+        player:lua("vim.cmd('Nvimble')")
+        player:lua("vim.cmd('Nvimble help')")
         assert.are.equal(2, player:lua(PANELS))
-        player:lua("vim.cmd('VimDojo daily')")
+        player:lua("vim.cmd('Nvimble daily')")
         assert.is_true(player:wait_for("(" .. CURRENT .. " or {}).ready"))
         assert.are.equal(0, player:lua(PANELS))
         assert.is_true(player:lua(IN_ROOM))
       end)
 
       it("doesn't stack a second menu on the first", function()
-        player:lua("vim.cmd('VimDojo')")
-        player:lua("vim.cmd('VimDojo')")
+        player:lua("vim.cmd('Nvimble')")
+        player:lua("vim.cmd('Nvimble')")
         assert.are.equal(1, player:lua(PANELS))
       end)
 
       it("still opens help after a level closed it", function()
-        player:lua("vim.cmd('VimDojo help')")
-        player:lua("vim.cmd('VimDojo daily')")
+        player:lua("vim.cmd('Nvimble help')")
+        player:lua("vim.cmd('Nvimble daily')")
         assert.is_true(player:wait_for_level())
-        player:lua("vim.cmd('VimDojo help')")
+        player:lua("vim.cmd('Nvimble help')")
         assert.are.equal(1, player:lua(PANELS))
       end)
     end)
@@ -154,7 +154,7 @@ describe("playing a level", function()
       assert.is_true(player:wait_for(CURRENT .. " == nil"))
       assert.are.equal(mouse, player:lua("return vim.o.mouse"))
       assert.is_nil(
-        player:lua("return require('vimdojo.app').progress().levels['basic-motions-01']")
+        player:lua("return require('nvimble.app').progress().levels['basic-motions-01']")
       )
     end)
 
@@ -171,8 +171,8 @@ describe("playing a level", function()
       -- On a day when this level is the daily the card hides its par route, so pin the
       -- clock to a day when it isn't.
       player:lua([[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local pool = daily.pool(challenges.load_dir(challenges.default_dir()))
         local day = 0
         while daily.pick(pool, day) == "basic-motions-01" do
@@ -212,8 +212,8 @@ describe("playing a level", function()
 
     describe("daily streaks", function()
       local FIX_CLOCK_ON_DAILY = [[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local pool = daily.pool(challenges.load_dir(challenges.default_dir()))
         local day = 0
         while daily.pick(pool, day) ~= "basic-motions-01" do
@@ -231,7 +231,7 @@ describe("playing a level", function()
       end)
 
       it("starts on today's daily, shows on the card and menu, and is saved", function()
-        player:lua("require('vimdojo.app').start_daily()")
+        player:lua("require('nvimble.app').start_daily()")
         assert.is_true(player:wait_for_level())
         player:type("jjjll")
         assert.is_true(player:wait_for(FINISHED))
@@ -252,15 +252,15 @@ describe("playing a level", function()
         assert.is_true(player:start("basic-motions-01"))
         player:type("jjjll")
         assert.is_truthy(player:wait_for_record("basic-motions-01"))
-        assert.is_nil(player:lua("return require('vimdojo.app').progress().daily"))
+        assert.is_nil(player:lua("return require('nvimble.app').progress().daily"))
       end)
 
       it("isn't extended by practising the daily", function()
-        player:lua("vim.cmd('VimDojo practice basic-motions-01')")
+        player:lua("vim.cmd('Nvimble practice basic-motions-01')")
         assert.is_true(player:wait_for_level())
         player:type("jjjll")
         assert.is_true(player:wait_for(FINISHED))
-        assert.is_nil(player:lua("return require('vimdojo.app').progress().daily"))
+        assert.is_nil(player:lua("return require('nvimble.app').progress().daily"))
       end)
     end)
 
@@ -269,7 +269,7 @@ describe("playing a level", function()
       local TEXT = "return table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\\n')"
 
       local function solve_in_practice()
-        player:lua("vim.cmd('VimDojo practice basic-motions-01')")
+        player:lua("vim.cmd('Nvimble practice basic-motions-01')")
         assert.is_true(player:wait_for_level())
         player:type("jjjll")
         assert.is_true(player:wait_for(FINISHED))
@@ -279,7 +279,7 @@ describe("playing a level", function()
         solve_in_practice()
         assert.are.same(
           {},
-          player:lua("return vim.tbl_keys(require('vimdojo.app').progress().levels)")
+          player:lua("return vim.tbl_keys(require('nvimble.app').progress().levels)")
         )
         assert.are.equal(0, vim.fn.filereadable(player.progress_path))
         assert.are.same({}, vim.fn.readdir(player.keylog_dir))
@@ -298,18 +298,18 @@ describe("playing a level", function()
       end)
 
       it("opens from the menu with p", function()
-        player:lua("vim.cmd('VimDojo')")
+        player:lua("vim.cmd('Nvimble')")
         player:input("p")
         assert.is_truthy(player:wait_for("(" .. CURRENT .. " or {}).practice"))
       end)
 
       it("won't open a locked level", function()
-        player:lua("vim.cmd('VimDojo practice regex-01')")
+        player:lua("vim.cmd('Nvimble practice regex-01')")
         assert.is_nil(player:lua("return " .. CURRENT))
       end)
 
       it("says how to use it without a level", function()
-        player:lua("vim.cmd('VimDojo practice')")
+        player:lua("vim.cmd('Nvimble practice')")
         assert.is_nil(player:lua("return " .. CURRENT))
       end)
     end)
@@ -317,8 +317,8 @@ describe("playing a level", function()
     it("keeps the par route back on today's daily", function()
       -- Fixes the clock on a day whose daily is a level with a known solution.
       player:lua([[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local pool = daily.pool(challenges.load_dir(challenges.default_dir()))
         local day = 0
         while daily.pick(pool, day) ~= "basic-motions-01" do
@@ -328,7 +328,7 @@ describe("playing a level", function()
           return day * 86400
         end
       ]])
-      player:lua("require('vimdojo.app').start_daily()")
+      player:lua("require('nvimble.app').start_daily()")
       assert.is_true(player:wait_for_level())
       player:type("jjjll")
       player:wait_for_record("basic-motions-01")
@@ -348,12 +348,12 @@ describe("playing a level", function()
     end)
 
     it("refuses to start a locked level", function()
-      player:lua("require('vimdojo.app').start('basic-motions-02')")
+      player:lua("require('nvimble.app').start('basic-motions-02')")
       assert.is_nil(player:lua("return " .. CURRENT_LEVEL))
     end)
 
-    it("opens the menu with :VimDojo", function()
-      player:lua("vim.cmd('VimDojo')")
+    it("opens the menu with :Nvimble", function()
+      player:lua("vim.cmd('Nvimble')")
       local lines = player:lua("return vim.api.nvim_buf_get_lines(0, 0, -1, false)")
       assert.is_truthy(table.concat(lines, "\n"):find("Baby steps", 1, true))
     end)
@@ -366,7 +366,7 @@ describe("playing a level", function()
 
     before_each(function()
       player = player_mod.spawn({ unlock_all = true })
-      player:lua("vim.cmd('VimDojo')")
+      player:lua("vim.cmd('Nvimble')")
     end)
 
     --- Searching from the pack's title skips today's daily, which may be the same level.
@@ -393,11 +393,11 @@ describe("playing a level", function()
     end)
 
     it("skips the lesson once one of the pack's levels is solved", function()
-      player:lua("vim.cmd('VimDojo quit')")
+      player:lua("vim.cmd('Nvimble quit')")
       assert.is_true(player:start("operate-01"))
       player:type("ffdw")
       player:wait_for_record("operate-01")
-      player:lua("vim.cmd('VimDojo')")
+      player:lua("vim.cmd('Nvimble')")
       pick("3\\. Operate", "Security through deletion")
       assert.is_true(player:wait_for("(" .. CURRENT .. " or {}).ready"))
     end)
@@ -421,8 +421,8 @@ describe("playing a level", function()
       player = player_mod.spawn()
       -- Pins the clock to the daily pack's third day.
       player:lua([[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local schedule = daily.schedule(challenges.load_dir(challenges.default_dir()))
         os.time = function()
           return (schedule.start + 2) * 86400
@@ -432,13 +432,13 @@ describe("playing a level", function()
 
     it("lists the past dailies in the menu and keeps future ones locked", function()
       local past = player:lua([[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local schedule = daily.schedule(challenges.load_dir(challenges.default_dir()))
         return daily.archive(schedule, schedule.start + 2)
       ]])
       assert.are.equal(2, #past)
-      player:lua("vim.cmd('VimDojo')")
+      player:lua("vim.cmd('Nvimble')")
       local menu =
         table.concat(player:lua("return vim.api.nvim_buf_get_lines(0, 0, -1, false)"), "\n")
       assert.is_truthy(menu:find("PAST DAILIES", 1, true))
@@ -446,12 +446,12 @@ describe("playing a level", function()
       assert.is_truthy(menu:find(past[2].date, 1, true))
 
       local future = player:lua([[
-        local daily = require("vimdojo.daily")
-        local challenges = require("vimdojo.challenges")
+        local daily = require("nvimble.daily")
+        local challenges = require("nvimble.challenges")
         local schedule = daily.schedule(challenges.load_dir(challenges.default_dir()))
         return daily.level_for(schedule, schedule.start + 3)
       ]])
-      player:lua("require('vimdojo.app').start(...)", future)
+      player:lua("require('nvimble.app').start(...)", future)
       assert.is_nil(player:lua("return " .. CURRENT))
       assert.is_true(player:start(past[1].level_id))
     end)
@@ -464,7 +464,7 @@ describe("playing a level", function()
     end)
 
     it("opens the first level of each track and gates unsupported levels", function()
-      player:lua("vim.cmd('VimDojo')")
+      player:lua("vim.cmd('Nvimble')")
       local menu =
         table.concat(player:lua("return vim.api.nvim_buf_get_lines(0, 0, -1, false)"), "\n")
       assert.is_truthy(menu:find("MOTIONS", 1, true))
@@ -475,16 +475,16 @@ describe("playing a level", function()
 
     it("refuses to start a level this Neovim cannot run", function()
       player:lua(
-        "require('vimdojo').setup({ unlock_all = true, challenges_dir = ... })",
+        "require('nvimble').setup({ unlock_all = true, challenges_dir = ... })",
         require("helpers").root .. "/tests/fixtures/packs"
       )
-      player:lua("require('vimdojo.app').start('v2-future')")
+      player:lua("require('nvimble.app').start('v2-future')")
       assert.is_nil(player:lua("return " .. CURRENT_LEVEL))
     end)
 
     it("starts a reset with the goal's registers cleared and presets reapplied", function()
       player:lua(
-        "require('vimdojo').setup({ unlock_all = true, challenges_dir = ... })",
+        "require('nvimble').setup({ unlock_all = true, challenges_dir = ... })",
         require("helpers").root .. "/tests/fixtures/packs"
       )
       assert.is_true(player:start("v2-register-goal"))

@@ -186,7 +186,7 @@ export async function showDaily(root: HTMLElement, api: BoardsApi, view: DailyVi
                 "Play it in your browser",
               ]),
               ", or ",
-              h("code", {}, [":VimDojo daily"]),
+              h("code", {}, [":Nvimble daily"]),
               " in Neovim.",
             ]
           : []),

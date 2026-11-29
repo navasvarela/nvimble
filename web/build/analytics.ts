@@ -40,7 +40,7 @@ export function injectBeacon(html: string, token: string | undefined): string {
  */
 export function analyticsPlugin(indexHtml: string, token: string | undefined): Plugin {
   return {
-    name: "vimdojo-analytics",
+    name: "nvimble-analytics",
     transformIndexHtml(html, context) {
       return context.filename === indexHtml ? injectBeacon(html, token) : html
     },

@@ -1,9 +1,9 @@
 local helpers = require("helpers")
-local keylog = require("vimdojo.keylog")
+local keylog = require("nvimble.keylog")
 
 ---@param keys integer
 ---@param hash string|nil
----@return vimdojo.Run
+---@return nvimble.Run
 local function run(keys, hash)
   return {
     version = keylog.VERSION,

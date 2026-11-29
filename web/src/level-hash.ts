@@ -1,4 +1,4 @@
-// A level's identity on the leaderboards, ported from lua/vimdojo/level_hash.lua
+// A level's identity on the leaderboards, ported from lua/nvimble/level_hash.lua
 // (see there for why these fields). tests/fixtures/level_hash.json pins both.
 import type { Level } from "./challenges"
 

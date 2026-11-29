@@ -1,8 +1,8 @@
 local helpers = require("helpers")
-local keylog = require("vimdojo.keylog")
-local online = require("vimdojo.online")
-local results = require("vimdojo.results")
-local vimdojo = require("vimdojo")
+local keylog = require("nvimble.keylog")
+local online = require("nvimble.online")
+local results = require("nvimble.results")
+local nvimble = require("nvimble")
 
 local TOKEN = "vdj_secret-token-value"
 -- A day when basic-motions-01, which most of these tests play, isn't the daily.
@@ -26,7 +26,7 @@ describe("online", function()
 
   before_each(function()
     requests, responses, timers, messages, inputs = {}, {}, {}, {}, {}
-    vimdojo.setup({
+    nvimble.setup({
       keylog_dir = helpers.temp_dir(),
       online = {
         enabled = true,
@@ -38,7 +38,7 @@ describe("online", function()
     vim.notify = function(message)
       table.insert(messages, message)
     end
-    vim.env.VIMDOJO_TOKEN = nil
+    vim.env.NVIMBLE_TOKEN = nil
     online._set_deps({
       request = answer,
       defer = function(callback)
@@ -56,8 +56,8 @@ describe("online", function()
   after_each(function()
     vim.notify = original_notify
     online._reset_deps()
-    vimdojo.setup({})
-    vim.env.VIMDOJO_TOKEN = nil
+    nvimble.setup({})
+    vim.env.NVIMBLE_TOKEN = nil
   end)
 
   local function last_message()
@@ -66,13 +66,13 @@ describe("online", function()
 
   describe("when off, as it is by default", function()
     it("is off by default", function()
-      vimdojo.setup({})
-      assert.is_false(vimdojo.config.online.enabled)
+      nvimble.setup({})
+      assert.is_false(nvimble.config.online.enabled)
     end)
 
     for _, command in ipairs({ "login", "logout", "account" }) do
       it(command .. " touches no network", function()
-        vimdojo.setup({})
+        nvimble.setup({})
         online[command]()
         assert.are.same({}, requests)
         assert.is_truthy(last_message():find("online features are off", 1, true))
@@ -127,7 +127,7 @@ describe("online", function()
       online.login()
       run_timers()
       assert.are.equal(TOKEN, online.token())
-      assert.is_truthy(last_message():find(":VimDojo account", 1, true))
+      assert.is_truthy(last_message():find(":Nvimble account", 1, true))
     end)
 
     it("reports an expired or denied login, and saves nothing", function()
@@ -170,7 +170,7 @@ describe("online", function()
   describe("the saved token", function()
     it("is readable only by its owner, from the moment it exists", function()
       assert.is_true(online.save_token(TOKEN))
-      local mode = (vim.uv or vim.loop).fs_stat(vimdojo.config.online.auth_path).mode
+      local mode = (vim.uv or vim.loop).fs_stat(nvimble.config.online.auth_path).mode
       if vim.fn.has("win32") == 0 then
         -- The permission bits are the mode's low 9 bits (octal 1000 = 512).
         assert.are.equal(tonumber("600", 8), mode % 512)
@@ -179,12 +179,12 @@ describe("online", function()
 
     it("prefers the environment variable", function()
       online.save_token(TOKEN)
-      vim.env.VIMDOJO_TOKEN = "vdj_from-env"
+      vim.env.NVIMBLE_TOKEN = "vdj_from-env"
       assert.are.equal("vdj_from-env", online.token())
     end)
 
     it("treats a corrupt file as signed out", function()
-      vim.fn.writefile({ "not json" }, vimdojo.config.online.auth_path)
+      vim.fn.writefile({ "not json" }, nvimble.config.online.auth_path)
       assert.is_nil(online.token())
     end)
   end)
@@ -211,7 +211,7 @@ describe("online", function()
     it("needs a login", function()
       online.account()
       assert.are.same({}, requests)
-      assert.is_truthy(last_message():find(":VimDojo login", 1, true))
+      assert.is_truthy(last_message():find(":Nvimble login", 1, true))
     end)
 
     it("shows the handle", function()
@@ -233,7 +233,7 @@ describe("online", function()
     local LEVEL = "basic-motions-01"
 
     local function save_run(level_id)
-      assert.is_true(keylog.record(vimdojo.config.keylog_dir, {
+      assert.is_true(keylog.record(nvimble.config.keylog_dir, {
         version = keylog.VERSION,
         level_id = level_id or LEVEL,
         level_hash = "sha256:h",
@@ -245,7 +245,7 @@ describe("online", function()
     end
 
     local function outbox()
-      local path = vimdojo.config.online.outbox_path
+      local path = nvimble.config.online.outbox_path
       return vim.fn.filereadable(path) == 1 and vim.json.decode(vim.fn.readfile(path)[1]) or {}
     end
 
@@ -256,9 +256,9 @@ describe("online", function()
     -- `before_each` always supplies `now`, so only a freshly loaded module has the
     -- dependencies a player's Neovim starts with.
     it("reports a verdict with the dependencies a fresh load starts with", function()
-      package.loaded["vimdojo.online"] = nil
-      local fresh = require("vimdojo.online")
-      package.loaded["vimdojo.online"] = online
+      package.loaded["nvimble.online"] = nil
+      local fresh = require("nvimble.online")
+      package.loaded["nvimble.online"] = online
       fresh._set_deps({
         request = answer,
         defer = function(callback)
@@ -370,7 +370,7 @@ describe("online", function()
       save_run()
       responses = { { status = 401 } }
       online.submit(LEVEL)
-      assert.is_truthy(last_message():find(":VimDojo login", 1, true))
+      assert.is_truthy(last_message():find(":Nvimble login", 1, true))
     end)
 
     it("needs a login", function()
@@ -381,7 +381,7 @@ describe("online", function()
     end)
 
     it("touches no network when off", function()
-      vimdojo.config.online.enabled = false
+      nvimble.config.online.enabled = false
       save_run()
       online.submit(LEVEL)
       online.submit_all()
@@ -389,7 +389,7 @@ describe("online", function()
       assert.are.same({}, requests)
     end)
 
-    it("sends every played level with :VimDojo submit, spaced out", function()
+    it("sends every played level with :Nvimble submit, spaced out", function()
       save_run("level-a")
       save_run("level-b")
       for _ = 1, 2 do
@@ -410,7 +410,7 @@ describe("online", function()
 
     describe("when a level is solved", function()
       local function solved_with(mode)
-        vimdojo.config.online.submit = mode
+        nvimble.config.online.submit = mode
         save_run()
         responses = { { status = 200, body = { id = "r1", status = "not_best" } } }
         online.on_solved(LEVEL)
@@ -470,7 +470,7 @@ describe("online", function()
         assert.is_false(online.can_submit(LEVEL))
         save_run()
         assert.is_true(online.can_submit(LEVEL))
-        vimdojo.config.online.submit = "never"
+        nvimble.config.online.submit = "never"
         assert.is_false(online.can_submit(LEVEL))
       end)
     end)
@@ -578,8 +578,8 @@ describe("online", function()
         assert.are.equal("", panel_text())
       end)
 
-      it("is offered after :VimDojo board", function()
-        assert.are.same({ "daily" }, vimdojo.complete("dai", "VimDojo board dai"))
+      it("is offered after :Nvimble board", function()
+        assert.are.same({ "daily" }, nvimble.complete("dai", "Nvimble board dai"))
       end)
     end)
 
@@ -612,7 +612,7 @@ describe("online", function()
     end)
 
     it("needs online features on", function()
-      vimdojo.config.online.enabled = false
+      nvimble.config.online.enabled = false
       online.board(LEVEL)
       online.scores()
       assert.are.same({}, requests)
@@ -620,7 +620,7 @@ describe("online", function()
 
     describe("your scores", function()
       local function save_run(level_id, keys)
-        keylog.record(vimdojo.config.keylog_dir, {
+        keylog.record(nvimble.config.keylog_dir, {
           version = keylog.VERSION,
           level_id = level_id,
           level_hash = "sha256:h",
@@ -680,14 +680,14 @@ describe("online", function()
       it("says when the login has expired", function()
         responses = { { status = 401 } }
         online.scores()
-        assert.is_truthy(last_message():find(":VimDojo login", 1, true))
+        assert.is_truthy(last_message():find(":Nvimble login", 1, true))
       end)
     end)
   end)
 
   it("reports a run the server already verified, with its count", function()
     online.save_token(TOKEN)
-    assert.is_true(keylog.record(vimdojo.config.keylog_dir, {
+    assert.is_true(keylog.record(nvimble.config.keylog_dir, {
       version = keylog.VERSION,
       level_id = "basic-motions-01",
       level_hash = "sha256:h",
@@ -715,8 +715,8 @@ describe("online", function()
   end)
 
   describe("a verdict on today's daily", function()
-    local daily = require("vimdojo.daily")
-    local challenges = require("vimdojo.challenges")
+    local daily = require("nvimble.daily")
+    local challenges = require("nvimble.challenges")
 
     local function todays_level()
       local packs = challenges.load_dir()
@@ -725,7 +725,7 @@ describe("online", function()
 
     local function save_todays_run(level_id)
       online.save_token(TOKEN)
-      assert.is_true(keylog.record(vimdojo.config.keylog_dir, {
+      assert.is_true(keylog.record(nvimble.config.keylog_dir, {
         version = keylog.VERSION,
         level_id = level_id,
         level_hash = "sha256:h",
@@ -750,7 +750,7 @@ describe("online", function()
       online.submit(level_id)
       run_timers()
       assert.are.equal("/api/v1/daily/me", requests[#requests].path)
-      assert.is_truthy(last_message():find("You're #3 today: :VimDojo board daily", 1, true))
+      assert.is_truthy(last_message():find("You're #3 today: :Nvimble board daily", 1, true))
     end)
 
     it("says your place at once for a run the server has seen", function()

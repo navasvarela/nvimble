@@ -3,7 +3,7 @@ import { byteColToIndex } from "../text"
 import { h } from "../ui/dom"
 import { readableKeys } from "./lesson"
 
-// A pack's lesson (see lua/vimdojo/lesson_panel.lua for the plugin's), shown in the
+// A pack's lesson (see lua/nvimble/lesson_panel.lua for the plugin's), shown in the
 // stage before the pack's first level or from the pack's Lesson link.
 
 /** A line split around the character the cursor is on. */

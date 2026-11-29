@@ -26,7 +26,7 @@ export function renderLevelOptions(packs: readonly Pack[]): string {
 /** @param pages Absolute paths of the pages to fill in; others pass through. */
 export function boardLevelsPlugin(challengesDir: string, pages: readonly string[]): Plugin {
   return {
-    name: "vimdojo-board-levels",
+    name: "nvimble-board-levels",
     transformIndexHtml(html, context) {
       return pages.includes(context.filename)
         ? html.replace(PLACEHOLDER, renderLevelOptions(readPacks(challengesDir)))

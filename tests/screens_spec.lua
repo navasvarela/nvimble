@@ -1,5 +1,5 @@
 -- Runs every command from every screen in a real Neovim, and checks the player is never
--- left somewhere they can't see or can't leave. v0.7.0 shipped with `:VimDojo daily` over
+-- left somewhere they can't see or can't leave. v0.7.0 shipped with `:Nvimble daily` over
 -- the menu starting a hidden level that took every key, which tests of each screen on
 -- its own can't find. A new screen or command belongs in these lists.
 local player_mod = require("player")
@@ -22,7 +22,7 @@ local WINDOWS_PANEL_SETTLE_MS = 500
 local STUB_NETWORK = [[
   local level_id = ...
   local entry = { rank = 1, handle = "ana", keys = 4, hinted = false, since = "2026-10-31" }
-  local online = require("vimdojo.online")
+  local online = require("nvimble.online")
   online.save_token("vdj_test-token")
   online._set_deps({
     request = function(_, path, _, callback)
@@ -49,7 +49,7 @@ local STUB_NETWORK = [[
 
 -- What must hold wherever the player ends up. Returns what's wrong, so a failure names it.
 local PROBLEMS = [[
-  local app = require("vimdojo.app")
+  local app = require("nvimble.app")
   local play = app.current()
   local problems = {}
   if vim.v.errmsg ~= "" then
@@ -82,7 +82,7 @@ local PROBLEMS = [[
 ]]
 
 local TOP_WINDOW = [[
-  local play = require("vimdojo.app").current()
+  local play = require("nvimble.app").current()
   local current = vim.api.nvim_get_current_win()
   local in_panel = vim.api.nvim_win_get_config(current).zindex == 60
   return {
@@ -95,7 +95,7 @@ local TOP_WINDOW = [[
 ---@param player Player
 ---@param command string
 local function run(player, command)
-  player:lua("vim.cmd(...)", "VimDojo " .. command)
+  player:lua("vim.cmd(...)", "Nvimble " .. command)
 end
 
 ---@param player Player
@@ -104,7 +104,7 @@ local function solve(player)
   player:type(SOLUTION)
   assert.is_truthy(player:wait_for_record(LEVEL))
   assert.is_true(
-    player:wait_for("require('vimdojo.app').current().session:is_finished()"),
+    player:wait_for("require('nvimble.app').current().session:is_finished()"),
     "the level never finished"
   )
 end
@@ -177,7 +177,7 @@ local SCREENS = {
       assert.is_true(player:wait_for_level())
       player:type(SOLUTION)
       assert.is_true(
-        player:wait_for("require('vimdojo.app').current().session:is_finished()"),
+        player:wait_for("require('nvimble.app').current().session:is_finished()"),
         "the level never finished"
       )
     end,
@@ -266,7 +266,7 @@ describe("every command from every screen", function()
 
   for _, screen in ipairs(SCREENS) do
     for _, command in ipairs(COMMANDS) do
-      it((":VimDojo %s from %s"):format(command, screen.name), function()
+      it((":Nvimble %s from %s"):format(command, screen.name), function()
         screen.open(player)
         if vim.fn.has("win32") == 1 then
           vim.wait(WINDOWS_PANEL_SETTLE_MS)
@@ -278,7 +278,7 @@ describe("every command from every screen", function()
         player:poll(function()
           problems = player:lua(PROBLEMS)
           local play_ready = player:lua(
-            "local play = require('vimdojo.app').current(); return not play or play.ready"
+            "local play = require('nvimble.app').current(); return not play or play.ready"
           )
           return play_ready and #problems == 0
         end)

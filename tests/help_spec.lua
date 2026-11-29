@@ -1,8 +1,8 @@
 local helpers = require("helpers")
-local help = require("vimdojo.help")
+local help = require("nvimble.help")
 local player_mod = require("player")
-local scoring = require("vimdojo.scoring")
-local vimdojo = require("vimdojo")
+local scoring = require("nvimble.scoring")
+local nvimble = require("nvimble")
 
 -- An 80-column screen, less the 4 columns open_panel() leaves and its 2 of padding.
 local MAX_LINE_WIDTH = 74
@@ -29,8 +29,8 @@ end
 describe("the help text", function()
   it("lists every subcommand", function()
     local text = help_text()
-    for _, name in ipairs(vimdojo.subcommands()) do
-      assert.is_true(contains(text, ":VimDojo " .. name), name .. " is missing from the help")
+    for _, name in ipairs(nvimble.subcommands()) do
+      assert.is_true(contains(text, ":Nvimble " .. name), name .. " is missing from the help")
     end
   end)
 
@@ -59,20 +59,20 @@ describe("the help text", function()
     local text = help_text({ online_enabled = false })
     assert.is_true(contains(text, "LEADERBOARDS: OFF"))
     assert.is_true(contains(text, "online = { enabled = true }"))
-    assert.is_true(contains(text, ":VimDojo login"))
+    assert.is_true(contains(text, ":Nvimble login"))
   end)
 
   it("doesn't ask to turn the leaderboards on when they're on", function()
     local text = help_text({ online_enabled = true })
     assert.is_true(contains(text, "LEADERBOARDS: ON"))
     assert.is_false(contains(text, "online = { enabled = true }"))
-    assert.is_true(contains(text, ":VimDojo login"))
+    assert.is_true(contains(text, ":Nvimble login"))
   end)
 
   it("points at the manual, which has the sections it summarises", function()
-    assert.is_true(contains(help_text(), ":help vimdojo"))
-    local manual = table.concat(vim.fn.readfile(helpers.root .. "/doc/vimdojo.txt"), "\n")
-    for _, name in ipairs(vimdojo.subcommands()) do
+    assert.is_true(contains(help_text(), ":help nvimble"))
+    local manual = table.concat(vim.fn.readfile(helpers.root .. "/doc/nvimble.txt"), "\n")
+    for _, name in ipairs(nvimble.subcommands()) do
       assert.is_true(contains(manual, "\n    " .. name), name .. " is missing from the manual")
     end
   end)
@@ -90,7 +90,7 @@ describe("the help text", function()
 end)
 
 describe("the help panel", function()
-  local HELP_OPEN = "require('vimdojo.help').is_open()"
+  local HELP_OPEN = "require('nvimble.help').is_open()"
   local BUFFER_TEXT = "table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\\n')"
   local player
 
@@ -102,30 +102,30 @@ describe("the help panel", function()
     player:stop()
   end)
 
-  it("opens and closes with :VimDojo help", function()
-    player:lua("vim.cmd('VimDojo help')")
+  it("opens and closes with :Nvimble help", function()
+    player:lua("vim.cmd('Nvimble help')")
     assert.is_true(player:lua("return " .. HELP_OPEN))
     assert.is_true(contains(player:lua("return " .. BUFFER_TEXT), "HOW TO PLAY"))
-    player:lua("vim.cmd('VimDojo help')")
+    player:lua("vim.cmd('Nvimble help')")
     assert.is_false(player:lua("return " .. HELP_OPEN))
   end)
 
   it("needs neither the level packs nor the network", function()
-    player:lua("vim.cmd('VimDojo help')")
-    assert.is_nil(player:lua("return package.loaded['vimdojo.online']"))
-    assert.is_nil(player:lua("return require('vimdojo.app').progress()"))
+    player:lua("vim.cmd('Nvimble help')")
+    assert.is_nil(player:lua("return package.loaded['nvimble.online']"))
+    assert.is_nil(player:lua("return require('nvimble.app').progress()"))
   end)
 
   for _, key in ipairs({ "q", "<Esc>", "?" }) do
     it("closes with " .. key, function()
-      player:lua("vim.cmd('VimDojo help')")
+      player:lua("vim.cmd('Nvimble help')")
       player:input(key)
       assert.is_true(player:wait_for("not " .. HELP_OPEN))
     end)
   end
 
   it("opens with ? on the menu and goes back to it", function()
-    player:lua("vim.cmd('VimDojo')")
+    player:lua("vim.cmd('Nvimble')")
     player:input("?")
     assert.is_true(player:wait_for(HELP_OPEN))
     player:input("q")
@@ -147,7 +147,7 @@ describe("the help panel", function()
 
   -- The way a player gets there: out of Terminal mode, then the command typed.
   it("leaves a level running, its keys uncounted, and hands the keys back", function()
-    local KEYS = "require('vimdojo.app').current().session.keys"
+    local KEYS = "require('nvimble.app').current().session.keys"
     assert.is_true(player:start("basic-motions-01"))
     player:type("j")
     assert.is_true(player:wait_for(KEYS .. " == 1"))
@@ -155,7 +155,7 @@ describe("the help panel", function()
     assert.is_true(player:wait_for("vim.api.nvim_get_mode().mode == 'nt'"))
     local keys_before = player:lua("return " .. KEYS)
 
-    player:input(":VimDojo help<CR>")
+    player:input(":Nvimble help<CR>")
     assert.is_true(player:wait_for(HELP_OPEN))
     assert.are.equal("n", player:lua("return vim.api.nvim_get_mode().mode"))
     player:input("j")

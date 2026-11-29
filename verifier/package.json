@@ -1,5 +1,5 @@
 {
-  "name": "vimdojo-verifier",
+  "name": "nvimble-verifier",
   "private": true,
   "version": "0.0.0",
   "type": "module",

@@ -1162,3 +1162,27 @@ The design is in `docs/proposals/daily-pool.md`. Notes from building it:
 - **"Trailing spaces" became "Hidden spaces".** Neovim accepts `:%s/ *$` with the
   replacement left off, one key shorter than the emulation allows, so its par couldn't be
   honest on the site. Ending each line with `;` needs a replacement in both.
+
+## The rename to nvimble
+
+- **vimdojo became nvimble in November 2026, before the r/neovim launch.** "Vim" plus
+  "dojo" is the obvious name for a Vim trainer, and by then two live products
+  (vimdojo.tech and vim-dojo.com, both older than this repository) and about twenty
+  GitHub repositories used it. A search for the name didn't find this project.
+  nvimble had no registered domain, repository or package anywhere.
+- **Everything above this section still says vimdojo,** as do `CHANGELOG.md`, the
+  `PLAN` files and `docs/proposals/`. They record what was true when they were written.
+- **Existing installs keep working.** `:VimDojo` stays as a command that points at
+  `:Nvimble`, `lua/vimdojo/init.lua` hands `require("vimdojo")` to plugin managers that
+  still call `setup()` on it, and `lua/nvimble/home.lua` moves the saved files. The
+  `VIMDOJO_TOKEN` environment variable is the one thing a player renames by hand.
+- **Levels still say vimdojo in their text.** Five levels use the name as sample text.
+  A level's leaderboard is keyed by a hash of its content, so rewording them would
+  start those boards over for no gain to the player.
+- **Deployed names are unchanged:** the Worker `vimdojo-api`, the D1 database
+  `vimdojo`, the Vercel project `vimdojo-verifier`, the `vdj_` token prefix and the
+  paths inside the verifier snapshot. Nobody outside sees them, and each one costs a
+  redeploy or a data move to rename.
+- **The domain moves separately.** The site and API stay on vimdojo.org until the new
+  domain is registered and serving. The browser's storage key moves with it (see the
+  TODO in `web/src/storage.ts`).

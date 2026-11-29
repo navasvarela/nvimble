@@ -1,4 +1,4 @@
-// Spoiler-free result text, ported from lua/vimdojo/share.lua.
+// Spoiler-free result text, ported from lua/nvimble/share.lua.
 // tests/fixtures/share.json pins both.
 import { DIFFICULTY_NAMES, weekdayName } from "./daily"
 import { stars } from "./ui/dom"
@@ -46,5 +46,5 @@ export function shareText(view: ShareView): string {
   // The link names the level and the count, never the keys, so it stays spoiler-free. It
   // goes to the level's share page, which previews as a card (web/build/share-pages.ts).
   const link = `${SITE_URL}/play/${view.levelId}/?beat=${outcome.keys}`
-  return `vimdojo ${name} ${score}${hint}\nBeat it: ${link}`
+  return `nvimble ${name} ${score}${hint}\nBeat it: ${link}`
 }

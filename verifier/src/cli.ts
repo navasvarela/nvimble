@@ -36,7 +36,7 @@ function userIds(user: string): { uid: number; gid: number } {
 }
 
 function freshHome(uid: number, gid: number): string {
-  const home = mkdtempSync(join(tmpdir(), "vimdojo-replay-"))
+  const home = mkdtempSync(join(tmpdir(), "nvimble-replay-"))
   chownSync(home, uid, gid)
   for (const name of XDG_DIRS) {
     const dir = join(home, name)

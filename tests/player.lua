@@ -1,9 +1,9 @@
 -- Drives a real Neovim the way a player would: an embedded parent instance
--- with vimdojo loaded, receiving keys through nvim_input(). Levels open their
+-- with nvimble loaded, receiving keys through nvim_input(). Levels open their
 -- clean room (a child Neovim in a terminal) inside it, so these tests exercise
 -- the whole path: key capture, terminal, child mappings, goal checks, RPC.
 local helpers = require("helpers")
-local keys = require("vimdojo.keys")
+local keys = require("nvimble.keys")
 
 local uv = vim.uv or vim.loop
 
@@ -37,7 +37,7 @@ Player.__index = Player
 
 local M = {}
 
----@param setup table|nil Extra vimdojo.setup() options.
+---@param setup table|nil Extra nvimble.setup() options.
 ---@return Player
 function M.spawn(setup)
   local chan = vim.fn.jobstart({
@@ -57,7 +57,7 @@ function M.spawn(setup)
   }, Player)
   player:lua(
     "local setup, progress_path, keylog_dir = ...;"
-      .. " require('vimdojo').setup(vim.tbl_extend('force', setup,"
+      .. " require('nvimble').setup(vim.tbl_extend('force', setup,"
       .. " { progress_path = progress_path, keylog_dir = keylog_dir }))",
     setup or {},
     player.progress_path,
@@ -169,7 +169,7 @@ end
 -- only after the pending Insert mode has applied, so only an RPC client like this harness
 -- can get in between.
 local LEVEL_HAS_THE_KEYS = [[
-local play = require('vimdojo.app').current()
+local play = require('nvimble.app').current()
 return play ~= nil
   and play.ready
   and vim.api.nvim_get_current_win() == play.layout.room_win
@@ -191,8 +191,8 @@ end
 function Player:start(level_id)
   self.level_id = level_id
   self.room_pid = self:lua(
-    "require('vimdojo.app').start(...);"
-      .. " local play = require('vimdojo.app').current();"
+    "require('nvimble.app').start(...);"
+      .. " local play = require('nvimble.app').current();"
       .. " return play and vim.fn.jobpid(play.room.job)",
     level_id
   )
@@ -204,7 +204,7 @@ end
 -- does answer nvim_get_mode, which is handled as soon as it's read.
 local ROOM_CALL = [[
 local fn = ...
-local play = require('vimdojo.app').current()
+local play = require('nvimble.app').current()
 if not play then
   return nil
 end
@@ -233,15 +233,15 @@ function Player:room_call(fn, ...)
   return result
 end
 
----@return vimdojo.Snapshot|nil
+---@return nvimble.Snapshot|nil
 function Player:snapshot()
   return self:room_call("snapshot")
 end
 
 ---@param level_id string
----@return vimdojo.LevelRecord|nil
+---@return nvimble.LevelRecord|nil
 function Player:wait_for_record(level_id)
-  return self:wait_for(("require('vimdojo.app').progress().levels[%q]"):format(level_id))
+  return self:wait_for(("require('nvimble.app').progress().levels[%q]"):format(level_id))
 end
 
 -- How long to wait for the player's Neovim to exit after asking it to quit.
@@ -251,7 +251,7 @@ local EXIT_TIMEOUT_MS = 2000
 --- Windows, killing the player doesn't take its terminal child with it, and
 --- orphaned rooms pile up until new Neovims fail to start.
 function Player:stop()
-  pcall(self.lua, self, "require('vimdojo.app').quit()")
+  pcall(self.lua, self, "require('nvimble.app').quit()")
   pcall(vim.rpcnotify, self.chan, "nvim_command", "qa!")
   if vim.fn.jobwait({ self.chan }, EXIT_TIMEOUT_MS)[1] == -1 then
     vim.fn.jobstop(self.chan)

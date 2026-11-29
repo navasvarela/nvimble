@@ -1,4 +1,4 @@
-// The daily challenge, ported from lua/vimdojo/daily.lua: one level per UTC
+// The daily challenge, ported from lua/nvimble/daily.lua: one level per UTC
 // day, the same in both clients. tests/fixtures/daily.json pins both.
 //
 // Takes its own narrow shape rather than challenges.ts's Pack: the API imports

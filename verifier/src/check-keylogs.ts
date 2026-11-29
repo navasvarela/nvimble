@@ -43,7 +43,7 @@ function playSolutions(nvim: string, dir: string): void {
       "-c",
       "luafile verifier/play-solutions.lua",
     ],
-    { cwd: ROOT, env: { ...process.env, VIMDOJO_KEYLOG_DIR: dir }, stdio: "inherit" },
+    { cwd: ROOT, env: { ...process.env, NVIMBLE_KEYLOG_DIR: dir }, stdio: "inherit" },
   )
 }
 
@@ -55,7 +55,7 @@ async function main(): Promise<void> {
   const levels = readPacks(`${ROOT}challenges`)
     .flatMap((pack) => pack.levels)
     .filter((level) => manifest[level.id]?.ranked === true)
-  const dir = mkdtempSync(join(tmpdir(), "vimdojo-keylogs-"))
+  const dir = mkdtempSync(join(tmpdir(), "nvimble-keylogs-"))
   const failures: string[] = []
   try {
     playSolutions(nvim, dir)

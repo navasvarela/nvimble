@@ -1,0 +1,331 @@
+*nvimble.txt*  Learn Vim motions by solving tiny puzzles.
+
+Author:  Juan Miguel Salamanca Zafra
+License: MIT
+Website: https://vimdojo.org
+
+==============================================================================
+CONTENTS                                                    *nvimble-contents*
+
+  1. Introduction ........................................ |nvimble-intro|
+  2. Installation ........................................ |nvimble-install|
+  3. Playing ............................................. |nvimble-playing|
+  4. Commands ............................................ |nvimble-commands|
+  5. Configuration ....................................... |nvimble-config|
+  6. Scoring ............................................. |nvimble-scoring|
+  7. Progress ............................................ |nvimble-progress|
+  8. Writing levels ...................................... |nvimble-levels|
+
+==============================================================================
+1. INTRODUCTION                                                *nvimble-intro*
+
+nvimble is a game that teaches Vim motions. Each level gives you a short
+snippet of text and a goal, such as "delete the typo" or "put the cursor on
+the last word". Solve it with Vim keys. Every attempt is scored on the number
+of keystrokes, the time taken, and the level's par.
+
+nvimble was called vimdojo until November 2026. An install made under that
+name keeps working after an update: `:VimDojo` still runs the game, and the
+progress, login and key logs saved under `vimdojo` in stdpath("data") and
+stdpath("state") move to `nvimble` the first time they are needed. Only the
+`VIMDOJO_TOKEN` environment variable needs renaming by hand, to
+`NVIMBLE_TOKEN`.
+
+Packs belong to tracks. Motions has fifteen packs, from basic motions to
+macros, Ex commands, regular expressions, whole refactors, marks, Ex ranges
+and filters. Usage has three, about windows, buffers, files
+and Neovim's built-in defaults; its levels open a small project of real
+files in the level's Neovim. Setup has four, where you edit an init.lua
+and the game runs it in a sandboxed Neovim to check what it does. Each
+track's first pack is open from the start. Within a track, levels unlock in
+order, and finishing a pack unlocks the next one. A level that needs a newer
+Neovim than yours is marked "needs Neovim X" and never blocks the levels
+after it.
+
+==============================================================================
+2. INSTALLATION                                              *nvimble-install*
+
+Requires Neovim 0.10 or newer. There are no runtime dependencies.
+
+lazy.nvim: >lua
+    { "navasvarela/nvimble", cmd = "Nvimble", opts = {} }
+<
+packer.nvim: >lua
+    use({ "navasvarela/nvimble" })
+<
+vim-plug: >vim
+    Plug 'navasvarela/nvimble'
+<
+rocks.nvim (from luarocks.org): >vim
+    :Rocks install nvimble
+<
+Calling |nvimble.setup()| is optional. Without it the defaults apply.
+
+==============================================================================
+3. PLAYING                                                   *nvimble-playing*
+
+Run |:Nvimble| to open the level menu. Move to a level and press <CR>.
+
+                                                                *nvimble-help*
+Press `?` on the menu or the results card, or run `:Nvimble help`, for a panel
+with how to play, scoring, the keys, the commands and how to turn on the
+leaderboards. `?`, `q` or <Esc> closes it and returns to what was showing. There
+is no key for it inside a level, where `?` belongs to the level. The panel is a
+summary: this manual has the detail.
+
+Each level runs in its own Neovim: a stock `nvim --clean` started in a
+terminal window, either floating or in a new tab (see |nvimble-config|). Your
+registers, windows, options and plugins are never touched, and every level
+behaves exactly as it did when its par was set. A header above it shows the
+description, the goal and the par. For a cursor goal, the target character is highlighted. For a text
+goal, the header shows the text to produce. The window bar shows a live
+timer and keystroke counter.
+
+  - The timer starts on your first keystroke, not when the level opens.
+  - Every physical key counts once: `d2w` is 3 keys and <Esc> is 1.
+    Mouse events are never counted, and the mouse is disabled while you
+    play. Pasted text costs what typing it would: one key per character.
+  - A level is solved as soon as the goal holds in Normal mode. If you are
+    editing, leave Insert mode with <Esc> to finish (and that <Esc> counts).
+
+                                                              *nvimble-daily*
+The daily challenge is one level a day, the same for everyone and on
+https://vimdojo.org, picked from the date (UTC) with no network access. It
+sits at the top of the menu, or run `:Nvimble daily`. It ignores pack locks,
+and solving it counts toward that level's progress too.
+
+From 2026-11-16 the daily comes from a pack of its own: levels you won't find
+anywhere else in the game. They get harder through the week: easy on Monday,
+then tricky, then trickier on Wednesday and Thursday, harder on Friday, and the
+nastiest edge cases at the weekend. A daily stays playable after its day: past
+dailies are listed at the end of the menu, under PAST DAILIES. Playing one
+there counts for its own level, not for that day's board or your streak.
+
+Solving the daily on consecutive UTC days builds a streak, shown on the menu and
+on the results card. It's kept in your progress file, so it works offline. Hints
+don't break a streak, and practice doesn't extend one.
+
+                                                           *nvimble-practice*
+Practice plays a level with nothing recorded: no progress, stars, streak, key
+log or submission, and hints cost nothing. Press `p` on a level in the menu, or
+run `:Nvimble practice {level}`. It only opens levels you've unlocked, today's
+daily and past dailies. On today's daily the par route stays hidden in practice too. On
+https://vimdojo.org, press `Alt+P` while playing a level to switch it to
+practice and back.
+
+                                                            *nvimble-lessons*
+Some packs have a lesson: the idea behind the pack's levels and each command
+they teach, with a one-line example and the |:help| tags to read next. It shows
+before a level of that pack until you've solved one of its levels, so you meet
+it before the pack's first puzzle. <CR> starts the level, and `q` goes back to
+the menu. Press `L` on a pack in the menu to read its lesson any time, even
+for a locked pack. The menu marks packs that have one: every pack except Boss
+Levels, which teaches nothing new.
+
+                                                               *nvimble-setup*
+Setup levels hand you an `init.lua` to fix or extend instead of plain text.
+Whenever you pause in Normal mode, the config is loaded in a separate,
+throwaway headless Neovim (its own temporary config, data and state
+directories) and checked for what it does: an option's value, what a mapping
+does to a buffer, what a command leaves behind. Load errors and failed checks
+show as diagnostics in the level's buffer. The level is solved once the
+config loads without errors and every check passes. Your own config and
+files are never read or changed. This is isolation, not a security sandbox:
+the code runs with your permissions, so only play packs you trust.
+
+When you solve a level, a results card shows your stars, points, keys, time,
+your best so far, the keys you pressed beside the level's par route, and what
+the level teaches. On today's daily the par route stays hidden until the day
+ends (00:00 UTC):
+
+  n or <CR>   Next level (when it is unlocked)
+  r           Retry the level
+  s           Submit the run to the leaderboards (when signed in, see
+              |nvimble-online|)
+  b           Show this level's leaderboard, or today's on a daily
+  y           Copy a spoiler-free result to share, such as
+              `nvimble daily 2026-11-16 (Monday, easy) ★★★ 3 keys (par 3) 2.1s`,
+              and a link that challenges others to beat your count, to
+              the clipboard (and the unnamed register). A daily says its
+              day and how hard it is: dailies get harder through the week.
+  m           Back to the menu
+  ?           Show the help (see |nvimble-help|)
+  q or <Esc>  Quit
+
+                                                            *nvimble-controls*
+While a level is open, these Normal-mode keys control the game. They are
+never counted as keystrokes, and all of them can be remapped with
+`keymaps` in |nvimble-config|.
+
+  <leader>h   Show the hint. The attempt is capped at 2 stars.
+  <leader>r   Reset the level: text, cursor, timer and counter.
+  <Esc><Esc>  Leave the level.
+
+Your Terminal-mode mappings are suspended while a level is open, so keys such
+as <Esc> always reach the level. They are restored when you leave. If you
+type `:q` inside a level, the level closes.
+
+==============================================================================
+4. COMMANDS                                                 *nvimble-commands*
+
+                                                                    *:Nvimble*
+:Nvimble [subcommand]
+    Without a subcommand, opens the level menu. Subcommands:
+
+    menu    Open the level menu.
+    daily   Play today's daily challenge (see |nvimble-daily|).
+    practice {level}
+            Play an unlocked level with nothing recorded (see
+            |nvimble-practice|).
+    help    Open or close the help panel (see |nvimble-help|).
+    hint    Show the current level's hint (same as <leader>h).
+    reset   Restart the current level (same as <leader>r).
+    quit    Leave the current level (same as <Esc><Esc>).
+    login   Sign in with GitHub for the leaderboards (see |nvimble-online|).
+    logout  Sign out, and revoke this machine's login.
+    account Show who you're signed in as, and links to manage your account.
+    submit  Send the best run of every level you've played, to be verified.
+    board [level]
+            Show a level's leaderboard. Without a level, asks which one.
+            `:Nvimble board daily` shows today's daily board.
+    scores  Show your verified bests and places, and what you haven't sent.
+
+    Keys typed on the command line count as keystrokes, so prefer the
+    mappings in |nvimble-controls| during a level.
+
+==============================================================================
+5. CONFIGURATION                                              *nvimble-config*
+
+                                                             *nvimble.setup()*
+require("nvimble").setup({opts})
+    All fields are optional. The defaults: >lua
+
+    require("nvimble").setup({
+      -- Unlock every pack and level regardless of progress, including
+      -- dailies that haven't come round yet (for testing levels).
+      unlock_all = false,
+      -- Where a level is played: "float" or "tab".
+      window = "float",
+      -- "clean": each level runs in `nvim --clean`.
+      -- "mine": each level loads your own config (plugins and mappings
+      -- may change how keys behave, so par may not match).
+      config = "clean",
+      -- Progress file. nil means stdpath("data")/nvimble/progress.json.
+      progress_path = nil,
+      -- Key logs (see |nvimble-keylogs|). nil means
+      -- stdpath("state")/nvimble/keylogs.
+      keylog_dir = nil,
+      -- Load packs from this directory instead of the built-in ones
+      -- (for trying out your own levels).
+      challenges_dir = nil,
+      -- Leaderboard accounts (see |nvimble-online|).
+      online = {
+        -- Nothing touches the network until this is true.
+        enabled = false,
+        url = "https://api.vimdojo.org",
+        -- "ask": `s` on the results card submits the run.
+        -- "auto": every solve is submitted. "never": neither.
+        submit = "ask",
+        -- Login file. nil means stdpath("data")/nvimble/auth.json.
+        auth_path = nil,
+      },
+      -- Game controls in the level buffer (Normal mode).
+      keymaps = {
+        hint = "<leader>h",
+        reset = "<leader>r",
+        quit = "<Esc><Esc>",
+      },
+    })
+<
+                                                             *nvimble-online*
+Leaderboard accounts are optional, and off by default: the game works with no
+account and no network. With `online.enabled = true`, `:Nvimble login` shows a
+code to enter on GitHub, then asks you to pick a public handle. nvimble keeps
+your GitHub numeric id and that handle, and no email or name. See
+https://vimdojo.org/privacy/ for everything stored, and
+https://vimdojo.org/account/ to export or delete it.
+
+Online features need `curl`. Your login is stored in `auth_path` (readable only
+by you), or read from the `NVIMBLE_TOKEN` environment variable if it is set, and
+is never in your progress file. No network call happens at startup, or unless
+you run one of these commands, press `s`, or set `submit = "auto"`.
+
+Submitting sends your best run on that level: its keys and timing, which are that
+level's solution, so they stay private. A server replays them in a clean Neovim
+and recounts the keys. Boards rank by that count, whatever your game counted. Runs
+with pasted text, `config = "mine"` and Setup levels aren't kept, so can't be sent.
+Without a connection, a run waits and is sent the next time you use these commands.
+
+Everything is available from inside Neovim. `:Nvimble scores` lists your bests, your
+place on each board and any runs you haven't sent. `<CR>` there, or `b` on the results
+card, opens a level's board. Boards show handles and key counts only. The same boards
+are at https://vimdojo.org/boards/.
+
+The daily challenge has a board of its own for each UTC day, starting empty. A run
+counts if it's on that day's level and the server receives it that day, even if it's
+verified after midnight. Your best local run counts when you send it, even from an
+earlier day, and a run that doesn't beat your all-time best can still be your best
+today. Only your lowest count today is shown.
+
+                                                            *nvimble-keylogs*
+When you solve a level, nvimble keeps the keys of your best run for that level
+on your machine, in stdpath("state")/nvimble/keylogs, one file per level. Runs
+with pasted text, runs with `config = "mine"` and Setup levels aren't kept.
+Nothing sends these files anywhere, and they aren't part of your progress file,
+because a key log is that level's solution. You can delete them at any time.
+
+Highlight groups, all defined with `default = true` so your colorscheme can
+override them:
+
+  NvimbleTarget   The cursor goal's target character.
+  NvimbleStar     Stars in the menu and results.
+  NvimbleTitle    Pack titles in the menu.
+  NvimbleLocked   Locked levels in the menu.
+  NvimbleGood     The par line.
+  NvimbleMuted    Secondary text.
+
+==============================================================================
+6. SCORING                                                   *nvimble-scoring*
+
+Stars:
+  3  keys <= par keys and seconds <= par seconds
+  2  keys <= 1.5 x par keys
+  1  solved
+
+Points range from 0 to 1000: 70% for keystrokes and 30% for time. Each part is
+full at or under par, and the fraction of par achieved above it. Using the
+hint multiplies the points by 0.8 and caps the attempt at 2 stars.
+
+Keystrokes weigh more than time because Vim skill is about choosing the
+right motion, not typing fast. Par is the shortest solution that uses only
+the motions taught so far, so knowing more Vim lets you beat it.
+
+==============================================================================
+7. PROGRESS                                                 *nvimble-progress*
+
+Progress is stored as JSON in `stdpath("data")/nvimble/progress.json`: >json
+
+    {
+      "version": 1,
+      "levels": {
+        "basic-motions-01": {
+          "best_keys": 5, "best_seconds": 7.4, "stars": 3, "attempts": 4
+        }
+      },
+      "daily": { "streak": 3, "best": 5, "last_day": 20759 }
+    }
+<
+The file is written atomically. If it cannot be read, it is renamed to
+`progress.json.corrupt-<time>` and play starts fresh. Nothing is deleted.
+
+The web demo uses the same format, so its "Export progress" file has the
+same shape. Only the demo's levels appear in it.
+
+==============================================================================
+8. WRITING LEVELS                                             *nvimble-levels*
+
+Levels live in `challenges/*.json` in the plugin's directory and are shared
+with the web demo. See `docs/authoring-levels.md` in the repository for the
+format, the par rule and the tests that every level must pass.
+
+ vim:tw=78:ts=8:ft=help:norl:

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "vimdojo challenge pack",
+  "title": "nvimble challenge pack",
   "description": "A pack is an ordered group of levels. Packs are the single source of truth for both the Neovim plugin and the web demo.",
   "type": "object",
   "additionalProperties": false,

@@ -13,15 +13,15 @@ local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
 vim.opt.runtimepath:prepend(root)
 vim.o.swapfile = false
 
-local challenges = require("vimdojo.challenges")
-local keys = require("vimdojo.keys")
-local level_hash = require("vimdojo.level_hash")
+local challenges = require("nvimble.challenges")
+local keys = require("nvimble.keys")
+local level_hash = require("nvimble.level_hash")
 local par_search = dofile(root .. "/scripts/par_search.lua")
 
 local SETUP_TRACK = "setup"
 
 ---@param base_dir string
----@return table<string, vimdojo.Level>
+---@return table<string, nvimble.Level>
 local function base_levels(base_dir)
   -- A base without packs (or one this code can't read) makes every level new, which
   -- over-reports rather than hides a change.
@@ -35,7 +35,7 @@ local function base_levels(base_dir)
   return levels
 end
 
----@param goal vimdojo.Goal
+---@param goal nvimble.Goal
 ---@return boolean
 local function has_lua_probe(goal)
   if goal.type == "all_of" then
@@ -54,8 +54,8 @@ local function has_lua_probe(goal)
 end
 
 --- What in a level runs code on players' machines (see .github/CODEOWNERS).
----@param pack vimdojo.Pack
----@param level vimdojo.Level
+---@param pack nvimble.Pack
+---@param level nvimble.Level
 ---@return string[]
 local function code_fields(pack, level)
   local fields = {}
@@ -71,13 +71,13 @@ local function code_fields(pack, level)
   return fields
 end
 
----@class vimdojo.ReportRow
----@field pack vimdojo.Pack
----@field level vimdojo.Level
+---@class nvimble.ReportRow
+---@field pack nvimble.Pack
+---@field level nvimble.Level
 ---@field change string
 
----@param old vimdojo.Level|nil
----@param new vimdojo.Level
+---@param old nvimble.Level|nil
+---@param new nvimble.Level
 ---@return string|nil change Nil when the level didn't change.
 local function change_of(old, new)
   if old == nil then
@@ -97,8 +97,8 @@ local function code(text)
   return "`" .. text:gsub("`", "'"):gsub("|", "\\|") .. "`"
 end
 
----@param row vimdojo.ReportRow
----@param found vimdojo.ParOptimum|nil
+---@param row nvimble.ReportRow
+---@param found nvimble.ParOptimum|nil
 ---@return string
 local function row_text(row, found)
   local level = row.level
