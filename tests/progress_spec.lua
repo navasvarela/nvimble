@@ -1,4 +1,4 @@
-local progress = require("vimdojo.progress")
+local progress = require("nvimble.progress")
 
 ---@param id string
 ---@param level_ids string[]
@@ -24,7 +24,7 @@ local function pack_on_track(id, track, level_ids)
 end
 
 ---@param completed string[]
----@return vimdojo.Progress
+---@return nvimble.Progress
 local function progress_with(completed)
   local data = progress.empty()
   for _, id in ipairs(completed) do

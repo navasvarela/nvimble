@@ -189,7 +189,7 @@ describe("storage", () => {
 
   it("reports corrupt data and starts fresh", () => {
     const storage = new MemoryStorage()
-    storage.setItem("vimdojo.progress", '{"version":99,"levels":{}}')
+    storage.setItem("nvimble.progress", '{"version":99,"levels":{}}')
     expect(loadProgress(storage).status).toBe("corrupt")
   })
 

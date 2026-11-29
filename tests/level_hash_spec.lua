@@ -1,6 +1,6 @@
-local challenges = require("vimdojo.challenges")
+local challenges = require("nvimble.challenges")
 local helpers = require("helpers")
-local level_hash = require("vimdojo.level_hash")
+local level_hash = require("nvimble.level_hash")
 
 --- Fixtures are decoded the way packs are: vim.json keeps `{}` an empty object.
 ---@return table
@@ -53,7 +53,7 @@ describe("verifier/manifest.json", function()
     local expected = {}
     local packs = assert(challenges.load_dir())
     local legacy = {}
-    for _, id in ipairs(require("vimdojo.daily").pool(packs)) do
+    for _, id in ipairs(require("nvimble.daily").pool(packs)) do
       legacy[id] = true
     end
     for _, pack in ipairs(packs) do

@@ -12,7 +12,7 @@ local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
 vim.opt.runtimepath:prepend(root)
 vim.o.swapfile = false
 
-local challenges = require("vimdojo.challenges")
+local challenges = require("nvimble.challenges")
 local par_search = dofile(root .. "/scripts/par_search.lua")
 
 local packs = assert(challenges.load_dir())

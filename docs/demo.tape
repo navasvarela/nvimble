@@ -16,7 +16,7 @@ Type "nvim -u scripts/demo_init.lua" Enter
 Sleep 1s
 Show
 
-Type ":VimDojo"
+Type ":Nvimble"
 Sleep 400ms
 Enter
 Sleep 1.8s

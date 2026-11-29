@@ -1,7 +1,7 @@
 # Running the verifier in Vercel Sandbox
 
 The verifier replays key logs in a Vercel Sandbox microVM in Frankfurt
-(`fra1`), resumed from a snapshot that holds a pinned Neovim, vimdojo's Lua
+(`fra1`), resumed from a snapshot that holds a pinned Neovim, nvimble's Lua
 and the bundled harness, with the network denied.
 
 ## One-time setup (Vercel Hobby, free)

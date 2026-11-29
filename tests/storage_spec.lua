@@ -1,6 +1,6 @@
 local helpers = require("helpers")
-local progress = require("vimdojo.progress")
-local storage = require("vimdojo.storage")
+local progress = require("nvimble.progress")
+local storage = require("nvimble.storage")
 
 --- File names (not paths, which use backslashes on Windows) next to `path`.
 ---@param path string

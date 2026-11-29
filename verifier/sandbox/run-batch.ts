@@ -163,7 +163,7 @@ async function checkHostile(sandbox: Sandbox, level: Level): Promise<boolean> {
   results.push(check("the harness can't be killed", kill !== "" && kill !== "0", `exit ${kill}`))
   const left = await shell(sandbox, `pgrep -u ${SANDBOX_PATHS.replayUser} -c || true`)
   results.push(check("nothing is left running", left === "0", `${left} processes`))
-  const homes = await shell(sandbox, "ls -d /tmp/vimdojo-replay-* 2>/dev/null | wc -l")
+  const homes = await shell(sandbox, "ls -d /tmp/nvimble-replay-* 2>/dev/null | wc -l")
   results.push(check("nothing is left in its directory", homes === "0", `${homes} directories`))
   return results.every(Boolean)
 }

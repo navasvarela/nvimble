@@ -35,7 +35,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # The site lives at the root of the custom domain (vimdojo.org), so
+          # The site lives at the root of the custom domain (nvimble.org), so
           # the default base "/" applies (see web/vite.config.ts).
           VITE_REPO: ${{ github.repository }}
           # Cloudflare Web Analytics site token. It ends up in the public page

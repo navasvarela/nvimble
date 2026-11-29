@@ -1,7 +1,7 @@
 import { z } from "zod"
 import type { Level, Pack } from "./challenges"
 
-// Port of lua/vimdojo/progress.lua. The shape matches the plugin's
+// Port of lua/nvimble/progress.lua. The shape matches the plugin's
 // progress.json so an exported file means the same thing in both.
 
 export const PROGRESS_VERSION = 1
@@ -100,7 +100,7 @@ export function hasSolvedAny(progress: Progress, pack: Pack): boolean {
   return pack.levels.some((level) => isCompleted(progress, level.id))
 }
 
-/** Whether the running editor can play a level (see lua/vimdojo/compat.lua). */
+/** Whether the running editor can play a level (see lua/nvimble/compat.lua). */
 export type Supports = (level: Level) => boolean
 
 const supportsEverything: Supports = () => true

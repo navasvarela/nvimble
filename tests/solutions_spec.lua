@@ -2,19 +2,20 @@
 -- environment players get: the reference solution is typed key by key into a
 -- real Neovim, must reach the goal, and must be counted as exactly its own
 -- length (which also checks key capture through the terminal) within par.
-local challenges = require("vimdojo.challenges")
-local compat = require("vimdojo.compat")
-local goals = require("vimdojo.goals")
+local challenges = require("nvimble.challenges")
+local compat = require("nvimble.compat")
+local goals = require("nvimble.goals")
 local helpers = require("helpers")
-local keylog = require("vimdojo.keylog")
-local keys = require("vimdojo.keys")
-local level_hash = require("vimdojo.level_hash")
+local keylog = require("nvimble.keylog")
+local keys = require("nvimble.keys")
+local level_hash = require("nvimble.level_hash")
 local player_mod = require("player")
 
 -- Columns of the room's command line in the player's 80-column terminal. A longer
 -- command wraps, so whatever it prints ends in a "Press ENTER" prompt: measured on
 -- 0.12, 59 keys including the colon fit and 60 prompt. The prompt costs a key the
--- par doesn't count, and the room serves no requests until it's dismissed.
+-- par doesn't count, and before 0.13 the room serves no requests until it's
+-- dismissed.
 local MAX_EX_COMMAND_KEYS = 59
 
 --- The keys of the longest Ex command `solution` runs, colon included. A colon
@@ -86,7 +87,7 @@ for _, source in ipairs(sources) do
                     return snapshot and snapshot.config_passed ~= nil and snapshot
                   end)
                   local solved_itself = player:lua(
-                    ("return require('vimdojo.app').progress().levels[%q] ~= nil"):format(level.id)
+                    ("return require('nvimble.app').progress().levels[%q] ~= nil"):format(level.id)
                   )
                   assert.is_false(
                     solved_itself,

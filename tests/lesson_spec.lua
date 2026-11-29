@@ -1,7 +1,7 @@
-local challenges = require("vimdojo.challenges")
-local lesson = require("vimdojo.lesson")
+local challenges = require("nvimble.challenges")
+local lesson = require("nvimble.lesson")
 
----@return vimdojo.Lesson
+---@return nvimble.Lesson
 local function valid_lesson()
   return {
     intro = { "Words are things you can move by." },
@@ -99,13 +99,13 @@ describe("lesson.errors", function()
   end
 end)
 
----@class vimdojo.ExampleRun
+---@class nvimble.ExampleRun
 ---@field line string
 ---@field cursor integer 0-based byte column.
 
 --- Runs an example's keys on its line in a scratch buffer, as a player would type them.
----@param example vimdojo.LessonExample
----@return vimdojo.ExampleRun
+---@param example nvimble.LessonExample
+---@return nvimble.ExampleRun
 local function run_example(example)
   local buf = vim.api.nvim_create_buf(false, true)
   vim.api.nvim_set_current_buf(buf)
@@ -129,7 +129,7 @@ describe("shipped lessons", function()
   for _, pack in ipairs(assert(challenges.load_dir(challenges.default_dir()))) do
     if pack.lesson then
       it(("%s: fits an 80-column screen"):format(pack.pack), function()
-        local lesson_panel = require("vimdojo.lesson_panel")
+        local lesson_panel = require("nvimble.lesson_panel")
         for _, line in ipairs(lesson_panel.content(pack.lesson)) do
           assert(vim.fn.strdisplaywidth(line) <= MAX_LESSON_WIDTH, "too wide: " .. line)
         end
@@ -152,7 +152,7 @@ describe("shipped lessons", function()
 end)
 
 describe("lesson_panel.content", function()
-  local lesson_panel = require("vimdojo.lesson_panel")
+  local lesson_panel = require("nvimble.lesson_panel")
 
   it("lays out the intro, each command and example, and the help tags", function()
     local lines = lesson_panel.content(valid_lesson())
@@ -173,7 +173,7 @@ describe("lesson_panel.content", function()
     value.commands[1].example = { before = "héllo", cursor = 1, keys = "x", after = "hllo" }
     local lines, highlights = lesson_panel.content(value)
     local cursor = vim.tbl_filter(function(highlight)
-      return highlight.group == "VimDojoCursor"
+      return highlight.group == "NvimbleCursor"
     end, highlights)[1]
     assert.are.equal("é", lines[cursor.line + 1]:sub(cursor.col + 1, cursor.end_col))
   end)
@@ -194,7 +194,7 @@ describe("lesson_panel.content", function()
     local example = lines[5]
     assert.are.equal("      a <b>   f<   a <b>", example)
     local cursors = vim.tbl_filter(function(highlight)
-      return highlight.group == "VimDojoCursor"
+      return highlight.group == "NvimbleCursor"
     end, highlights)
     assert.are.equal(2, #cursors)
     assert.are.equal(#"      a <b>   f<   a ", cursors[2].col)

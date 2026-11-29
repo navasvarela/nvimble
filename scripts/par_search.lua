@@ -6,9 +6,9 @@
 -- column j/k try to return to) and the last f/t target (so ; and , are not
 -- searched). Treat results as strong hints and confirm surprising ones by hand.
 --
--- Needs vimdojo on the runtimepath and a scratch buffer it may overwrite.
-local challenges = require("vimdojo.challenges")
-local keys = require("vimdojo.keys")
+-- Needs nvimble on the runtimepath and a scratch buffer it may overwrite.
+local challenges = require("nvimble.challenges")
+local keys = require("nvimble.keys")
 
 local M = {}
 
@@ -149,7 +149,7 @@ local function move(position, token)
 end
 
 --- Dijkstra over cursor positions; edge cost is the token's key count.
----@param level vimdojo.Level
+---@param level nvimble.Level
 ---@param tokens string[]
 ---@return integer|nil cost
 ---@return string|nil path
@@ -182,7 +182,7 @@ local function shortest(level, tokens)
   end
 end
 
----@class vimdojo.ParOptimum
+---@class nvimble.ParOptimum
 ---@field par integer The level's par_keys.
 ---@field taught_cost integer|nil Shortest route with motions taught so far.
 ---@field taught_path string|nil
@@ -194,9 +194,9 @@ end
 local BASICS = { h = true, j = true, k = true, l = true }
 
 --- Searches every cursor_at level in `packs`, or only those in `only` when given.
----@param packs vimdojo.Pack[] Sorted by order: what counts as taught depends on it.
+---@param packs nvimble.Pack[] Sorted by order: what counts as taught depends on it.
 ---@param only table<string, true>|nil
----@return table<string, vimdojo.ParOptimum> optima By level id.
+---@return table<string, nvimble.ParOptimum> optima By level id.
 function M.optima(packs, only)
   local optima = {}
   local taught = {}

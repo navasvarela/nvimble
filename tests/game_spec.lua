@@ -1,8 +1,8 @@
-local game = require("vimdojo.game")
+local game = require("nvimble.game")
 
 local LEVEL = { id = "x", par_keys = 5, par_seconds = 8 }
 
----@return vimdojo.Session session
+---@return nvimble.Session session
 ---@return fun(seconds: number) advance Moves the fake clock forward.
 local function new_session()
   local now = 100

@@ -94,7 +94,7 @@ describe("the online flow over real HTTP", function()
     })
     player:lua(
       [[
-        require("vimdojo.online").save_token(...)
+        require("nvimble.online").save_token(...)
         _G.notified = {}
         vim.notify = function(message)
           table.insert(_G.notified, message)
@@ -106,7 +106,7 @@ describe("the online flow over real HTTP", function()
     player:type(SOLUTION)
     assert.is_truthy(player:wait_for_record(LEVEL))
     assert.is_true(
-      player:wait_for("require('vimdojo.app').current().session:is_finished()"),
+      player:wait_for("require('nvimble.app').current().session:is_finished()"),
       "the level never finished"
     )
 

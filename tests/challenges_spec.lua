@@ -1,5 +1,5 @@
 local helpers = require("helpers")
-local challenges = require("vimdojo.challenges")
+local challenges = require("nvimble.challenges")
 
 ---@return table
 local function valid_level()
@@ -288,12 +288,12 @@ describe("challenges.runtime_dir", function()
     vim.o.runtimepath = saved_rtp
   end)
 
-  it("finds challenges/ beside plugin/vimdojo.lua, as in a rock install", function()
+  it("finds challenges/ beside plugin/nvimble.lua, as in a rock install", function()
     local rock = helpers.temp_dir()
     local unrelated = helpers.temp_dir()
     vim.fn.mkdir(rock .. "/plugin", "p")
     vim.fn.mkdir(rock .. "/challenges", "p")
-    vim.fn.writefile({}, rock .. "/plugin/vimdojo.lua")
+    vim.fn.writefile({}, rock .. "/plugin/nvimble.lua")
     vim.fn.mkdir(unrelated .. "/challenges", "p")
     vim.o.runtimepath = table.concat({ unrelated, rock }, ",")
 

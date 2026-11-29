@@ -323,7 +323,7 @@ export class RunStore {
     return row ?? undefined
   }
 
-  /** The player's bests and places, in one query: this backs `:VimDojo scores`. */
+  /** The player's bests and places, in one query: this backs `:Nvimble scores`. */
   async scores(userId: string): Promise<readonly ScoreRow[]> {
     const { results } = await this.db
       .prepare(

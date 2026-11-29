@@ -101,7 +101,7 @@ export function renderCurriculum(packs: readonly Pack[]): string {
  */
 export function curriculumPlugin(challengesDir: string, indexHtml: string): Plugin {
   return {
-    name: "vimdojo-curriculum",
+    name: "nvimble-curriculum",
     transformIndexHtml(html, context) {
       if (context.filename !== indexHtml) {
         return html

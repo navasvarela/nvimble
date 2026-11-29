@@ -1,7 +1,7 @@
 import { score, type Stars } from "../scoring"
 import type { Level } from "../challenges"
 
-// Port of lua/vimdojo/game.lua:
+// Port of lua/nvimble/game.lua:
 //   ready --(first key)--> playing --(goal met)--> finished
 
 // Centisecond precision, matching the plugin, so both score the same input.

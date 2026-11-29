@@ -1,5 +1,5 @@
 local helpers = require("helpers")
-local tips = require("vimdojo.tips")
+local tips = require("nvimble.tips")
 
 describe("tips", function()
   for _, case in ipairs(helpers.fixture("tips").cases) do

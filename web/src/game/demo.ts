@@ -984,7 +984,7 @@ export class Demo {
     }
     const imported = parseJsonProgress(await file.text())
     if (imported === undefined) {
-      this.say(`${file.name} is not a vimdojo progress file.`)
+      this.say(`${file.name} is not a nvimble progress file.`)
       return
     }
     this.progress = imported

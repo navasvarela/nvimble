@@ -8,9 +8,9 @@
 -- Usage: make manifest
 local root = vim.fn.getcwd()
 vim.opt.runtimepath:prepend(root)
-local challenges = require("vimdojo.challenges")
-local daily = require("vimdojo.daily")
-local level_hash = require("vimdojo.level_hash")
+local challenges = require("nvimble.challenges")
+local daily = require("nvimble.daily")
+local level_hash = require("nvimble.level_hash")
 
 -- Setup levels stay unranked until their probes run out of process (PLAN-v3, L5).
 local UNRANKED_TRACK = "setup"

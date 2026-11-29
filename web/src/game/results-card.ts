@@ -3,7 +3,7 @@ import { type Child, h } from "../ui/dom"
 import { readableKeys, SOLUTION_HIDDEN } from "./lesson"
 
 // The parts of the results card that a solve and a practice solve share. Ported from
-// lesson_lines and typed_summary in lua/vimdojo/results.lua.
+// lesson_lines and typed_summary in lua/nvimble/results.lua.
 
 // Cut so that a long, wandering attempt doesn't stretch the card. Same as the plugin's.
 const MAX_TYPED_LENGTH = 60

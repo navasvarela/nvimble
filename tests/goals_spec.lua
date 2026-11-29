@@ -1,5 +1,5 @@
 local helpers = require("helpers")
-local goals = require("vimdojo.goals")
+local goals = require("nvimble.goals")
 
 describe("goals.is_met", function()
   for _, case in ipairs(helpers.fixture("goals").cases) do
@@ -128,7 +128,7 @@ describe("config_probes", function()
 end)
 
 describe("goal_views", function()
-  local goal_views = require("vimdojo.goal_views")
+  local goal_views = require("nvimble.goal_views")
 
   it("describes every goal kind, including nested ones", function()
     local lines = goal_views.describe({
@@ -171,7 +171,7 @@ describe("goal_views", function()
 end)
 
 describe("goal_views.render_layout", function()
-  local goal_views = require("vimdojo.goal_views")
+  local goal_views = require("nvimble.goal_views")
   local cases = {
     { { "leaf", "a.lua" }, "a.lua" },
     { { "row", { { "leaf", "a.lua" }, { "leaf", "b.lua" } } }, "a.lua │ b.lua" },

@@ -71,11 +71,23 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: 2.6.0
           args: --check .
-      - uses: NTBBloodbath/selene-action@23ef05dd5c4d687f4d3c939f76a1c342baf454aa # v1.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          version: 0.32.0
-          args: lua plugin tests
+      # NTBBloodbath/selene-action, which used to install selene here, was deleted from
+      # GitHub in November 2026. selene now comes from its own release, and the download
+      # is checked against the digest GitHub publishes for that asset. To move to a new
+      # version, change both values together.
+      - name: Install selene
+        env:
+          SELENE_VERSION: 0.32.0
+          SELENE_SHA256: d3773393578580074386e69337d35b7acddfbaa9fc38964c07fa3e28436ade9b
+        run: |
+          curl --fail --silent --show-error --location --output selene.zip \
+            "https://github.com/Kampfkarren/selene/releases/download/${SELENE_VERSION}/selene-${SELENE_VERSION}-linux.zip"
+          echo "${SELENE_SHA256}  selene.zip" | sha256sum --check
+          unzip -q selene.zip -d "${RUNNER_TEMP}/selene"
+          rm selene.zip
+          chmod +x "${RUNNER_TEMP}/selene/selene"
+          echo "${RUNNER_TEMP}/selene" >> "${GITHUB_PATH}"
+      - run: selene lua plugin tests
 
   challenges:
     needs: changes

@@ -6,7 +6,7 @@ import { ApiError, Status } from "./http"
 const LOGIN_ORIGIN = "https://github.com"
 const API_ORIGIN = "https://api.github.com"
 // GitHub rejects API requests without a User-Agent.
-const USER_AGENT = "vimdojo-api"
+const USER_AGENT = "nvimble-api"
 
 export type DeviceStart = {
   readonly deviceCode: string

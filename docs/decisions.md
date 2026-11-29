@@ -1162,3 +1162,40 @@ The design is in `docs/proposals/daily-pool.md`. Notes from building it:
 - **"Trailing spaces" became "Hidden spaces".** Neovim accepts `:%s/ *$` with the
   replacement left off, one key shorter than the emulation allows, so its par couldn't be
   honest on the site. Ending each line with `;` needs a replacement in both.
+
+## The rename to nvimble
+
+- **vimdojo became nvimble in November 2026, before the r/neovim launch.** "Vim" plus
+  "dojo" is the obvious name for a Vim trainer, and by then two live products
+  (vimdojo.tech and vim-dojo.com, both older than this repository) and about twenty
+  GitHub repositories used it. A search for the name didn't find this project.
+  nvimble had no registered domain, repository or package anywhere.
+- **Everything above this section still says vimdojo,** as do `CHANGELOG.md`, the
+  `PLAN` files and `docs/proposals/`. They record what was true when they were written.
+- **Existing installs keep working.** `:VimDojo` stays as a command that points at
+  `:Nvimble`, `lua/vimdojo/init.lua` hands `require("vimdojo")` to plugin managers that
+  still call `setup()` on it, and `lua/nvimble/home.lua` moves the saved files. The
+  `VIMDOJO_TOKEN` environment variable is the one thing a player renames by hand.
+- **Levels still say vimdojo in their text.** Five levels use the name as sample text.
+  A level's leaderboard is keyed by a hash of its content, so rewording them would
+  start those boards over for no gain to the player.
+- **The logo is two chevrons and a block cursor,** replacing the torii gate, which only
+  made sense next to "dojo". The chevrons read as moving fast and as Vim's own `>>`; the
+  cursor and the amber, cream and near-black palette carry over. `social-preview.png` is
+  rendered from `social-preview.svg` at 1280 by 640, and the site's `~/dojo` prompt
+  became `~/nvimble`.
+- **Deployed names are unchanged:** the Worker `vimdojo-api`, the D1 database
+  `vimdojo`, the Vercel project `vimdojo-verifier`, the `vdj_` token prefix and the
+  paths inside the verifier snapshot. Nobody outside sees them, and each one costs a
+  redeploy or a data move to rename.
+- **The site and API moved to nvimble.org and api.nvimble.org in a second step,** once
+  the domain was registered, so the rename itself could merge without waiting for DNS.
+  vimdojo.org redirects to nvimble.org, which keeps shared "Beat it" links working.
+- **`api.vimdojo.org` still reaches the Worker.** Plugin versions up to 0.17 call it by
+  default. They sign in with the device flow, so they need nothing else from the old
+  domain.
+- **Browser progress doesn't follow the site.** Browser storage is per origin, so
+  nvimble.org starts empty and the storage key became `nvimble.progress` with no
+  migration. A player can't export from vimdojo.org once it redirects; that was accepted
+  before the launch, while the site had few players. Accounts and verified runs live in
+  the API and are unaffected.

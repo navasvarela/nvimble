@@ -1,4 +1,4 @@
-// Key counting rules shared with lua/vimdojo/keys.lua: one physical key is one
+// Key counting rules shared with lua/nvimble/keys.lua: one physical key is one
 // keystroke, and "<Esc>"-style names count as a single key.
 
 // <Esc>, <C-r>... plus a modifier with a punctuation key: <C-^>, <C-]>.

@@ -181,7 +181,7 @@ describe("the daily board", () => {
     })
     await showDaily(root, api, today)
     expect(root.textContent).toContain("2026-10-31: Basic motions")
-    expect(root.textContent).toContain(":VimDojo daily")
+    expect(root.textContent).toContain(":Nvimble daily")
     expect(root.querySelector("p a")?.getAttribute("href")).toBe("/#daily")
     expect(root.querySelector("tbody a")?.getAttribute("href")).toBe("/player/?handle=ana")
   })
@@ -221,7 +221,7 @@ describe("the daily board", () => {
     })
     await showDaily(root, api, { ...today, date: "2026-10-01" })
     expect(calls).toHaveLength(1)
-    expect(root.textContent).not.toContain(":VimDojo daily")
+    expect(root.textContent).not.toContain(":Nvimble daily")
     expect(links()).toEqual([dailyUrl("2026-09-30"), dailyUrl("2026-10-02")])
   })
 

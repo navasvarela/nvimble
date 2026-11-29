@@ -203,7 +203,7 @@ prompt. That costs the player a key the par doesn't count, and it hangs
 Play your pack in Neovim before sending it:
 
 ```lua
-require("vimdojo").setup({ challenges_dir = "/path/to/your/packs", unlock_all = true })
+require("nvimble").setup({ challenges_dir = "/path/to/your/packs", unlock_all = true })
 ```
 
 Then run the checks:
@@ -301,7 +301,7 @@ part of the hash, so editing them keeps the board.
 ## Adding a goal type
 
 A new goal type touches three places that must stay in sync:
-`challenges/schema.json`, `lua/vimdojo/goals.lua` (plus the presentation
-in `lua/vimdojo/goal_views.lua`) and `web/src/goals.ts` (plus
+`challenges/schema.json`, `lua/nvimble/goals.lua` (plus the presentation
+in `lua/nvimble/goal_views.lua`) and `web/src/goals.ts` (plus
 `web/src/game/goal-view.ts`). Add cases to `tests/fixtures/goals.json` so both
 implementations are tested against the same expectations.

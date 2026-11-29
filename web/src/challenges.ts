@@ -46,7 +46,7 @@ export const PROBE_KINDS = [
 
 // Probes run only in a sandboxed Neovim, never in the browser, so the web
 // keeps just what it shows (kind, description). Their exact shape is checked
-// by challenges/schema.json in CI and by lua/vimdojo/probes when packs load.
+// by challenges/schema.json in CI and by lua/nvimble/probes when packs load.
 const Probe = z.looseObject({
   kind: z.enum(PROBE_KINDS),
   description: z.string().min(1).optional(),

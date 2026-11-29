@@ -1,6 +1,6 @@
 import { emptyProgress, parseProgress, type Progress } from "./progress"
 
-const STORAGE_KEY = "vimdojo.progress"
+const STORAGE_KEY = "nvimble.progress"
 export const EXPORT_FILE_NAME = "progress.json"
 
 export type LoadResult =

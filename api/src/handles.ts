@@ -17,6 +17,7 @@ const RESERVED: ReadonlySet<string> = new Set([
   "moderator",
   "neovim",
   "nvim",
+  "nvimble",
   "root",
   "staff",
   "support",

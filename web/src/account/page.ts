@@ -10,7 +10,7 @@ import {
   SIGN_IN_URL,
 } from "./api"
 
-const EXPORT_FILE_NAME = "vimdojo-account.json"
+const EXPORT_FILE_NAME = "nvimble-account.json"
 const LOGIN_KIND_LABELS = { web: "Browser", plugin: "Neovim plugin" } as const
 
 function date(iso: string): string {
@@ -105,7 +105,7 @@ export class AccountPage {
         ]),
       ]),
       h("p", { className: "aside" }, [
-        "vimdojo keeps your GitHub id and the handle you pick, and no email or name. ",
+        "nvimble keeps your GitHub id and the handle you pick, and no email or name. ",
         h("a", { attrs: { href: "/privacy/" } }, ["What's stored"]),
         ".",
       ]),

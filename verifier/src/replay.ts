@@ -30,7 +30,7 @@ export type ReplayOptions = {
   readonly nvim: string
   /** Required when running as root: a key log can run shell commands. */
   readonly identity?: ReplayIdentity
-  /** The vimdojo checkout, whose Lua builds the level exactly as the room does. */
+  /** The nvimble checkout, whose Lua builds the level exactly as the room does. */
   readonly pluginDir: string
   readonly timeoutMs: number
 }
@@ -42,10 +42,10 @@ export type ReplayOptions = {
 const BOOTSTRAP = `
 local plugin_dir, level = ...
 vim.opt.runtimepath:prepend(plugin_dir)
-local child = require("vimdojo.room.child")
+local child = require("nvimble.room.child")
 child.set_ui_options()
 child.load({ level = level, keymaps = {}, leader = "\\\\" })
-vim.api.nvim_create_augroup("vimdojo.room", { clear = true })
+vim.api.nvim_create_augroup("nvimble.room", { clear = true })
 local workspace = level.files and vim.fn.getcwd() or nil
 return { buf = child.buffer(), workspace = workspace }
 `

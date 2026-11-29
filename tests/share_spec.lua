@@ -1,5 +1,5 @@
 local helpers = require("helpers")
-local share = require("vimdojo.share")
+local share = require("nvimble.share")
 
 describe("share.text", function()
   for _, case in ipairs(helpers.fixture("share").cases) do

@@ -1,4 +1,4 @@
-// Port of lua/vimdojo/tips.lua: one tip from the keys a player typed.
+// Port of lua/nvimble/tips.lua: one tip from the keys a player typed.
 // tests/fixtures/tips.json pins both. See the Lua file for how keys are read.
 import { splitNotation } from "../keys"
 

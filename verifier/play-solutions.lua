@@ -1,13 +1,13 @@
 -- Plays every ranked level through the real room (terminal, key capture, goal
 -- checks), so the plugin writes its key logs. check-keylogs.ts then replays
--- them. Run by that script, with the output directory in VIMDOJO_KEYLOG_DIR:
+-- them. Run by that script, with the output directory in NVIMBLE_KEYLOG_DIR:
 --   nvim --headless --noplugin -u tests/minimal_init.lua -c "luafile verifier/play-solutions.lua"
-local challenges = require("vimdojo.challenges")
-local compat = require("vimdojo.compat")
-local goals = require("vimdojo.goals")
+local challenges = require("nvimble.challenges")
+local compat = require("nvimble.compat")
+local goals = require("nvimble.goals")
 local player_mod = require("player")
 
-local dir = assert(vim.env.VIMDOJO_KEYLOG_DIR, "VIMDOJO_KEYLOG_DIR is not set")
+local dir = assert(vim.env.NVIMBLE_KEYLOG_DIR, "NVIMBLE_KEYLOG_DIR is not set")
 
 local function play(level)
   local player = player_mod.spawn({ unlock_all = true, keylog_dir = dir })

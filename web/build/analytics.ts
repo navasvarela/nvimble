@@ -1,7 +1,7 @@
 import type { Plugin } from "vite"
 
 // Adds Cloudflare Web Analytics' cookieless beacon to the deployed site.
-// vimdojo.org's DNS is on Cloudflare but not proxied (GitHub Pages serves it
+// nvimble.org's DNS is on Cloudflare but not proxied (GitHub Pages serves it
 // and must keep renewing its own certificate), so Cloudflare can't inject the
 // beacon itself. See "Visit analytics" in docs/decisions.md.
 
@@ -40,7 +40,7 @@ export function injectBeacon(html: string, token: string | undefined): string {
  */
 export function analyticsPlugin(indexHtml: string, token: string | undefined): Plugin {
   return {
-    name: "vimdojo-analytics",
+    name: "nvimble-analytics",
     transformIndexHtml(html, context) {
       return context.filename === indexHtml ? injectBeacon(html, token) : html
     },

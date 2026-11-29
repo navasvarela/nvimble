@@ -1,4 +1,4 @@
-// Line-for-line port of lua/vimdojo/scoring.lua. Keep the order of floating
+// Line-for-line port of lua/nvimble/scoring.lua. Keep the order of floating
 // point operations identical so both produce the same rounding; both are
 // tested against tests/fixtures/scoring.json.
 

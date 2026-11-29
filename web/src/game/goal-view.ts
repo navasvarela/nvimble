@@ -13,7 +13,7 @@ export type GoalPresentation = {
   readonly extension: Extension
 }
 
-const targetMark = Decoration.mark({ class: "cm-vimdojo-target" })
+const targetMark = Decoration.mark({ class: "cm-nvimble-target" })
 
 /** Highlights one character and keeps it attached to that text across edits. */
 function targetHighlight(level: Level, line: number, byteCol: number): Extension {
