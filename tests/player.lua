@@ -199,9 +199,11 @@ function Player:start(level_id)
   return self:wait_for_level()
 end
 
--- A Neovim at a "Press ENTER" prompt, or anything else that waits for a key
+-- A Neovim at a "-- More --" prompt, or anything else that waits for a key
 -- outside the main loop, doesn't serve RPC requests until a key arrives, but it
--- does answer nvim_get_mode, which is handled as soon as it's read.
+-- does answer nvim_get_mode, which is handled as soon as it's read. Before 0.13
+-- that includes the "Press ENTER" prompt; since then (neovim/neovim#42793) a room
+-- waiting there answers requests, and nvim_get_mode reports it as not blocking.
 local ROOM_CALL = [[
 local fn = ...
 local play = require('nvimble.app').current()

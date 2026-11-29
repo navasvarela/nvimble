@@ -5,8 +5,12 @@ local player_mod = require("player")
 local LEVEL = "basic-motions-01"
 -- Long enough for the keys to pass through the terminal to the room.
 local KEYS_SETTLE_MS = 500
--- Over the width where the room's command line wraps, so it ends in a prompt.
-local PROMPTS = ":echo repeat('m', 100)<CR>"
+-- More lines than any room is tall, so the output stops at a "-- More --" prompt.
+-- It has to be that prompt: Neovim serves no RPC requests while it waits there,
+-- on every version. A "Press ENTER" prompt, which these tests used before, has
+-- served them since 0.13 (neovim/neovim#42793), so it no longer blocks the room.
+local PROMPTS = [[:echo repeat("m\n", 100)<CR>]]
+local PROMPT_ON_SCREEN = "-- More --"
 
 ---@param fn fun()
 ---@return string message
@@ -40,7 +44,7 @@ describe("player", function()
     end)
     assert.truthy(message:find(LEVEL, 1, true), message)
     assert.truthy(message:find("blocked", 1, true), message)
-    assert.truthy(message:find("Press ENTER", 1, true), message)
+    assert.truthy(message:find(PROMPT_ON_SCREEN, 1, true), message)
   end)
 
   it("kills a player stuck on a blocked room instead of waiting forever", function()
