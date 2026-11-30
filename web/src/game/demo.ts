@@ -31,7 +31,7 @@ import {
   serializeProgress,
 } from "../storage"
 import { shareText } from "../share"
-import { h, stars } from "../ui/dom"
+import { h, starRating, stars } from "../ui/dom"
 import { createEditor, freezeEditor, isNormalMode, resetEditor, snapshot, vimMode } from "./editor"
 import { presentGoal, type GoalPresentation } from "./goal-view"
 import { lessonRows, onCardKeys } from "./results-card"
@@ -270,12 +270,7 @@ export class Demo {
           ...(this.play?.dailyDate === today.date ? { "aria-current": "true" } : {}),
         },
       },
-      [
-        h("span", { className: "stars", attrs: { "aria-hidden": "true" } }, [
-          stars(record?.stars ?? 0),
-        ]),
-        h("span", {}, [today.level.title]),
-      ],
+      [starRating(record?.stars ?? 0), h("span", {}, [today.level.title])],
     )
     button.addEventListener("click", () => this.startDaily())
     const streak = this.streakText()
@@ -309,9 +304,7 @@ export class Demo {
                   },
                 },
                 [
-                  h("span", { className: "stars", attrs: { "aria-hidden": "true" } }, [
-                    stars(record?.stars ?? 0),
-                  ]),
+                  starRating(record?.stars ?? 0),
                   h("span", {}, [level.title]),
                   h("span", { className: "visually-hidden" }, [
                     record ? `, best ${record.stars} of 3 stars` : ", not solved yet",
@@ -356,9 +349,7 @@ export class Demo {
                 },
               },
               [
-                h("span", { className: "stars", attrs: { "aria-hidden": "true" } }, [
-                  stars(record?.stars ?? 0),
-                ]),
+                starRating(record?.stars ?? 0),
                 h("span", {}, [h("span", { className: "past-date" }, [date]), " ", level.title]),
               ],
             )

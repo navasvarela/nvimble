@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
   <title id="title">nvimble</title>
-  <rect width="256" height="256" rx="56" fill="#0f0e0c"/>
+  <rect width="256" height="256" rx="56" fill="#12151a"/>
   <!-- two chevrons: moving fast, and Vim's own >> -->
   <g fill="none" stroke="#ffb000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="52,80 100,128 52,176"/>
     <polyline points="108,80 156,128 108,176"/>
   </g>
   <!-- the cursor, where they land -->
-  <rect x="180" y="80" width="34" height="96" rx="3" fill="#ebe5d6"/>
+  <rect x="180" y="80" width="34" height="96" rx="3" fill="#e4e7ec"/>
 </svg>
