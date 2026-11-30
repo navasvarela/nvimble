@@ -1199,3 +1199,22 @@ The design is in `docs/proposals/daily-pool.md`. Notes from building it:
   migration. A player can't export from vimdojo.org once it redirects; that was accepted
   before the launch, while the site had few players. Accounts and verified runs live in
   the API and are unaffected.
+
+## The site's calmer look
+
+- **Amber is for the game, not the page.** It was the colour of headings, links, inline
+  code, numbers and the main button, so nothing stood out and long text was tiring. Now
+  it marks only the cursor, the target the cursor must reach, and stars. Links, focus
+  and the selected level are a soft blue, and the main button is the text colour on the
+  page colour.
+- **Text is set in the system sans-serif; monospace is kept for what is code:** keys,
+  snippets, the editor, the prompt line and the name itself. Body text went from 15px to
+  16px, and paragraphs stop at 72 characters.
+- **Surfaces are neutral slate,** not warm near-black, so the amber that is left isn't
+  competing with a yellow-brown background. The logo's tile and the share image use the
+  same page colour.
+- **Stars not yet earned are drawn faint.** An unplayed level list was a full column of
+  amber outlines.
+- **Dark only, still.** Every colour is a custom property in `web/src/style.css`, so a
+  light theme is a second set of values, but the editor's colours would need checking
+  one by one.
