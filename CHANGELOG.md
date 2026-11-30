@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.18.0 (2026-11-30)
+
+### Changed
+
+- **vimdojo is now nvimble.** Too many other Vim trainers share the old name. The
+  plugin is `navasvarela/nvimble`, the command is `:Nvimble`, the help is
+  `:help nvimble`, and the site is https://nvimble.org.
+- **An install made as vimdojo keeps working.** Update and carry on: `:VimDojo` still
+  runs the game, a plugin manager spec that names `navasvarela/vimdojo` still loads it,
+  and your progress, login and key logs move over the first time you play. Links to
+  vimdojo.org open the same page on nvimble.org.
+- **Three things to change by hand,** if you use them: the `VIMDOJO_TOKEN` environment
+  variable is now `NVIMBLE_TOKEN`, the highlight groups are `Nvimble*` (they were
+  `VimDojo*`), and rocks.nvim users install the new rock with `:Rocks install nvimble`.
+  The `vimdojo` rock stays at v0.17.0.
+- Progress saved in the browser on vimdojo.org doesn't follow to nvimble.org, because
+  browsers keep it per site. Accounts and verified runs are unaffected.
+- A new logo: two chevrons and a block cursor.
+
 ## v0.17.0 (2026-11-18)
 
 ### Changed
